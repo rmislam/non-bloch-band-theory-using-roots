@@ -61,76 +61,107 @@
       0.0
     ]
   },
-  "reference_sampling_note": "RootGap grid inside points approximate Sigma_infty; reported coverage and Hausdorff values are relative to this sampled set. The maximum finite-to-reference distance can be limited by energy-grid spacing; a nondecaying fit indicates the reference resolution floor has been reached, not a physical exponent.",
+  "reference_sampling_note": "RootGap grid inside points approximate Sigma_infty; delta_coverage is the directed distance from this sampled reference cloud to the finite-size eigenvalue set, not the symmetric Hausdorff distance.",
+  "metric_note": "delta_coverage is the directed sampled distance from the RootGap reference cloud to the finite-size eigenvalue set; it is not the symmetric Hausdorff distance.",
   "sizes": [
     {
       "L": 10,
       "N_L": 100,
+      "delta_coverage": 0.3243832212473139,
       "diagonalization_seconds": 0.0,
-      "delta_coverage": 0.3243832212473139
+      "spectrum_reused": true
+    },
+    {
+      "L": 15,
+      "N_L": 225,
+      "delta_coverage": 0.2914328724157785,
+      "diagonalization_seconds": 0.0261420258320868,
+      "spectrum_reused": false
     },
     {
       "L": 20,
       "N_L": 400,
+      "delta_coverage": 0.26740782642521965,
       "diagonalization_seconds": 0.0,
-      "delta_coverage": 0.26740782642521965
+      "spectrum_reused": true
+    },
+    {
+      "L": 25,
+      "N_L": 625,
+      "delta_coverage": 0.24251135345511457,
+      "diagonalization_seconds": 0.23327432479709387,
+      "spectrum_reused": false
     },
     {
       "L": 30,
       "N_L": 900,
+      "delta_coverage": 0.2343634156755713,
       "diagonalization_seconds": 0.0,
-      "delta_coverage": 0.2343634156755713
+      "spectrum_reused": true
+    },
+    {
+      "L": 35,
+      "N_L": 1225,
+      "delta_coverage": 0.22130806535506722,
+      "diagonalization_seconds": 0.8284620284102857,
+      "spectrum_reused": false
     },
     {
       "L": 40,
       "N_L": 1600,
+      "delta_coverage": 0.20934258708863343,
       "diagonalization_seconds": 0.0,
-      "delta_coverage": 0.20934258708863343
+      "spectrum_reused": true
     },
     {
       "L": 50,
       "N_L": 2500,
+      "delta_coverage": 0.18972560087645698,
       "diagonalization_seconds": 0.0,
-      "delta_coverage": 0.18972560087645698
+      "spectrum_reused": true
     },
     {
       "L": 60,
       "N_L": 3600,
+      "delta_coverage": 0.17577966758494906,
       "diagonalization_seconds": 0.0,
-      "delta_coverage": 0.17577966758494906
+      "spectrum_reused": true
     },
     {
       "L": 70,
       "N_L": 4900,
+      "delta_coverage": 0.16165630982094492,
       "diagonalization_seconds": 0.0,
-      "delta_coverage": 0.16165630982094492
+      "spectrum_reused": true
     },
     {
       "L": 80,
       "N_L": 6400,
+      "delta_coverage": 0.1508514777978801,
       "diagonalization_seconds": 0.0,
-      "delta_coverage": 0.1508514777978801
+      "spectrum_reused": true
     },
     {
       "L": 90,
       "N_L": 8100,
+      "delta_coverage": 0.13863139063525615,
       "diagonalization_seconds": 0.0,
-      "delta_coverage": 0.13863139063525615
+      "spectrum_reused": true
     },
     {
       "L": 100,
       "N_L": 10000,
+      "delta_coverage": 0.13371879680009666,
       "diagonalization_seconds": 360.5814644759521,
-      "delta_coverage": 0.13371879680009666
+      "spectrum_reused": true
     }
   ],
   "power_law_fits": {
     "delta_coverage": {
-      "alpha": 0.4755228383130875,
-      "prefactor": 1.205518645761261,
+      "alpha": 0.474049905296022,
+      "prefactor": 1.1977672320454154,
       "fit_from_L": 30,
-      "points": 8
+      "points": 9
     }
-  },
-  "metric_note": "delta_coverage is the directed sampled distance from the RootGap reference cloud to the finite-size eigenvalue set; it is not the symmetric Hausdorff distance."
+  }
 }

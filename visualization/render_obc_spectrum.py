@@ -70,8 +70,8 @@ ax.yaxis.set_minor_locator(MultipleLocator(.1))
 ax.tick_params(which="both", direction="in", top=True, right=True, labelsize=13)
 fig.subplots_adjust(left=.17, right=.97, bottom=.15, top=.89)
 if args.model is not None:
-    titles = {"short_range": "2D short-range model",
-              "long_range": "2D long-range model"}
+    titles = {"short_range": "2D NN model",
+              "long_range": "2D NNN model"}
     fig.suptitle(titles[args.model], x=.57, y=.97, fontsize=19)
 output_stem.parent.mkdir(parents=True, exist_ok=True)
 fig.savefig(output_stem.with_suffix(".png"), dpi=600)

@@ -13,7 +13,6 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.ticker import NullFormatter
 import numpy as np
 from scipy.linalg import eigvals
 from scipy.spatial import cKDTree
@@ -24,7 +23,7 @@ if str(ROOT) not in sys.path:
 from example_models import load_2d_model
 from reproduction_paths import finite_size_dir, spectrum_data_path
 
-DEFAULT_SIZES = (10, 20, 30, 40, 50, 60, 70, 80, 90, 100)
+DEFAULT_SIZES = (10, 15, 20, 25, 30, 35, 40, 50, 60, 70, 80, 90, 100)
 
 
 def build_obc_hamiltonian(model, L: int) -> np.ndarray:
@@ -98,33 +97,30 @@ def plot_scaling(model_name: str, output: Path, sizes: np.ndarray,
                  records: list[dict], fits: dict, fit_from: int) -> None:
     """Write the directed spectral coverage error against inverse size."""
     fig, ax = plt.subplots(figsize=(6.2, 4.4))
-    fig.subplots_adjust(left=0.15, right=0.97, top=0.89, bottom=0.14)
+    fig.subplots_adjust(left=0.15, right=0.92, top=0.89, bottom=0.14)
     inverse_sizes = 1.0 / sizes
     y = np.asarray([record["delta_coverage"] for record in records])
-    ax.semilogx(inverse_sizes, y, "o", color="#d62728", ms=5)
+    ax.plot(inverse_sizes, y, "o", color="#d62728", ms=5)
     fit = fits["delta_coverage"]
-    x_limits = (0.008, 0.12)
+    x_limits = (0.0, 0.11)
     if fit["alpha"] is not None:
-        x_fit = np.geomspace(*x_limits, 200)
-        ax.semilogx(x_fit, fit["prefactor"] * x_fit ** fit["alpha"], "--",
-                    color="black")
+        x_fit = np.linspace(*x_limits, 300)
+        ax.plot(x_fit, fit["prefactor"] * x_fit ** fit["alpha"], "--",
+                color="black")
     ax.set_xlabel(r"$1/L$", fontsize=16)
     ax.set_ylabel(r"$\Delta_{\rm coverage}$", fontsize=16)
     ax.set_xlim(*x_limits)
-    ax.set_xticks([0.01, 0.03, 0.1])
-    ax.set_xticklabels(["0.01", "0.03", "0.10"])
-    ax.xaxis.set_minor_formatter(NullFormatter())
-    ax.tick_params(axis="x", which="minor", labelbottom=False)
-    ax.set_ylim(0.1, 0.5)
-    ax.set_yticks([0.1, 0.2, 0.3, 0.4, 0.5])
-    ax.set_yticklabels(["0.10", "0.20", "0.30", "0.40", "0.50"])
+    ax.set_xticks([0.0, 0.025, 0.05, 0.075, 0.1])
+    ax.set_xticklabels(["0", "0.025", "0.050", "0.075", "0.100"])
+    ax.set_ylim(0.0, 0.5)
+    ax.set_yticks([0.0, 0.125, 0.25, 0.375, 0.5])
+    ax.set_yticklabels(["0.000", "0.125", "0.250", "0.375", "0.500"])
     ax.tick_params(axis="both", which="major", labelsize=13)
-    ax.tick_params(axis="y", which="minor", labelleft=False)
     ax.grid(False)
-    titles = {"short_range": "2D short-range model",
-              "long_range": "2D long-range model"}
+    titles = {"short_range": "2D NN model",
+              "long_range": "2D NNN model"}
     fig.suptitle(titles.get(model_name, model_name.replace("_", " ")),
-                 x=0.56, y=0.97, fontsize=19)
+                 x=0.535, y=0.97, fontsize=19)
     fig.savefig(output / "finite_size_scaling.png", dpi=220)
     fig.savefig(output / "finite_size_scaling.pdf")
     plt.close(fig)
@@ -140,6 +136,8 @@ def main() -> None:
     parser.add_argument("--output-dir", type=Path, default=None)
     parser.add_argument("--plot-only", action="store_true",
                         help="regenerate plots from the existing canonical JSON without rerunning diagonalizations")
+    parser.add_argument("--reuse-existing", action="store_true",
+                        help="reuse saved eigenvalues when their model and size match; recompute coverage errors")
     args = parser.parse_args()
     if args.output_dir is None and (args.reference is not None
                                     or tuple(args.sizes) != DEFAULT_SIZES
@@ -185,28 +183,53 @@ def main() -> None:
 
     model = load_2d_model(args.model)
     reference, reference_info = load_reference(reference_path)
+    model_terms = {str(k): [float(complex(v).real), float(complex(v).imag)]
+                   for k, v in model.TERMS.items()}
+    prior_summary_path = output / "finite_size_scaling.json"
+    prior_summary = (json.loads(prior_summary_path.read_text())
+                     if args.reuse_existing and prior_summary_path.exists() else {})
+    can_reuse_model = prior_summary.get("model_terms") == model_terms
+    prior_times = {int(record["L"]): record.get("diagonalization_seconds")
+                   for record in prior_summary.get("sizes", [])}
     records = []
     for L in sizes:
-        t0 = time.perf_counter()
-        values = eigvals(build_obc_hamiltonian(model, int(L)), check_finite=False, overwrite_a=True)
-        elapsed = time.perf_counter() - t0
+        spectrum_path = output / f"{args.model}_L{L}_spectrum.npz"
+        values = None
+        if args.reuse_existing and can_reuse_model and spectrum_path.exists():
+            try:
+                with np.load(spectrum_path) as saved:
+                    matches = (int(saved["L"]) == int(L)
+                               and str(saved["model"].item()) == args.model
+                               and saved["energy"].size == int(L) ** 2)
+                    if matches:
+                        values = np.asarray(saved["energy"], dtype=np.complex128)
+            except (KeyError, ValueError, OSError):
+                values = None
+        reused = values is not None
+        if reused:
+            elapsed = prior_times.get(int(L))
+            elapsed = float(elapsed) if elapsed is not None else None
+        else:
+            t0 = time.perf_counter()
+            values = eigvals(build_obc_hamiltonian(model, int(L)), check_finite=False, overwrite_a=True)
+            elapsed = time.perf_counter() - t0
+            np.savez_compressed(spectrum_path, energy=values, L=np.int64(L), model=args.model)
         # Sampled Sigma_infty -> Sigma_L directed coverage error.
         from_limit = nearest_distances(reference, values)
         records.append({"L": int(L), "N_L": int(values.size),
                         "delta_coverage": float(np.max(from_limit)),
-                        "diagonalization_seconds": float(elapsed)})
-        np.savez_compressed(output / f"{args.model}_L{L}_spectrum.npz",
-                            energy=values, L=np.int64(L), model=args.model)
+                        "diagonalization_seconds": elapsed,
+                        "spectrum_reused": reused})
+        elapsed_label = "reused" if reused else f"{elapsed:.2f}s"
         print(f"{args.model} L={L:>3} N={values.size:>5} "
-              f"coverage={np.max(from_limit):.6g} time={elapsed:.2f}s", flush=True)
+              f"coverage={np.max(from_limit):.6g} diagonalization={elapsed_label}", flush=True)
 
     fits = {"delta_coverage": fit_power_law(
         sizes, np.asarray([r["delta_coverage"] for r in records]), args.fit_from)}
     summary = {"model": args.model, "boundary_conditions": "open square, L by L sites",
                "hamiltonian": "H[r,r+(dx,dy)] += TERMS[(dx,dy)] when both sites are inside",
                "reference": reference_info,
-               "model_terms": {str(k): [float(complex(v).real), float(complex(v).imag)]
-                               for k, v in model.TERMS.items()},
+               "model_terms": model_terms,
                "reference_sampling_note": "RootGap grid inside points approximate Sigma_infty; delta_coverage is the directed distance from this sampled reference cloud to the finite-size eigenvalue set, not the symmetric Hausdorff distance.",
                "metric_note": "delta_coverage is the largest nearest-eigenvalue distance over sampled RootGap inside energies.",
                "sizes": records, "power_law_fits": fits}
