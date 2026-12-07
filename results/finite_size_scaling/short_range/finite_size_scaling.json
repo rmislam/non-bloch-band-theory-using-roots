@@ -66,112 +66,71 @@
     {
       "L": 10,
       "N_L": 100,
-      "delta_mean": 0.012824831540574814,
-      "delta_max": 0.024947194589780564,
-      "delta_cov": 0.3243832212473139,
-      "hausdorff_sampled": 0.3243832212473139,
-      "diagonalization_seconds": 0.0
+      "diagonalization_seconds": 0.0,
+      "delta_coverage": 0.3243832212473139
     },
     {
       "L": 20,
       "N_L": 400,
-      "delta_mean": 0.012808143850828537,
-      "delta_max": 0.024977127672299388,
-      "delta_cov": 0.26740782642521965,
-      "hausdorff_sampled": 0.26740782642521965,
-      "diagonalization_seconds": 0.0
+      "diagonalization_seconds": 0.0,
+      "delta_coverage": 0.26740782642521965
     },
     {
       "L": 30,
       "N_L": 900,
-      "delta_mean": 0.012369364388314624,
-      "delta_max": 0.02497753320201962,
-      "delta_cov": 0.2343634156755713,
-      "hausdorff_sampled": 0.2343634156755713,
-      "diagonalization_seconds": 0.0
+      "diagonalization_seconds": 0.0,
+      "delta_coverage": 0.2343634156755713
     },
     {
       "L": 40,
       "N_L": 1600,
-      "delta_mean": 0.012444783098248893,
-      "delta_max": 0.024992165802563582,
-      "delta_cov": 0.20934258708863343,
-      "hausdorff_sampled": 0.20934258708863343,
-      "diagonalization_seconds": 0.0
+      "diagonalization_seconds": 0.0,
+      "delta_coverage": 0.20934258708863343
     },
     {
       "L": 50,
       "N_L": 2500,
-      "delta_mean": 0.012390219873750578,
-      "delta_max": 0.024981590896444725,
-      "delta_cov": 0.18972560087645698,
-      "hausdorff_sampled": 0.18972560087645698,
-      "diagonalization_seconds": 0.0
+      "diagonalization_seconds": 0.0,
+      "delta_coverage": 0.18972560087645698
     },
     {
       "L": 60,
       "N_L": 3600,
-      "delta_mean": 0.01249630724016748,
-      "delta_max": 0.025058228383081426,
-      "delta_cov": 0.17577966758494906,
-      "hausdorff_sampled": 0.17577966758494906,
-      "diagonalization_seconds": 0.0
+      "diagonalization_seconds": 0.0,
+      "delta_coverage": 0.17577966758494906
     },
     {
       "L": 70,
       "N_L": 4900,
-      "delta_mean": 0.012527623655834376,
-      "delta_max": 0.025021291655936036,
-      "delta_cov": 0.16165630982094492,
-      "hausdorff_sampled": 0.16165630982094492,
-      "diagonalization_seconds": 0.0
+      "diagonalization_seconds": 0.0,
+      "delta_coverage": 0.16165630982094492
     },
     {
       "L": 80,
       "N_L": 6400,
-      "delta_mean": 0.012503525858159977,
-      "delta_max": 0.025112487253651904,
-      "delta_cov": 0.1508514777978801,
-      "hausdorff_sampled": 0.1508514777978801,
-      "diagonalization_seconds": 0.0
+      "diagonalization_seconds": 0.0,
+      "delta_coverage": 0.1508514777978801
     },
     {
       "L": 90,
       "N_L": 8100,
-      "delta_mean": 0.012400858691396661,
-      "delta_max": 0.025093209078350377,
-      "delta_cov": 0.13863139063525615,
-      "hausdorff_sampled": 0.13863139063525615,
-      "diagonalization_seconds": 0.0
+      "diagonalization_seconds": 0.0,
+      "delta_coverage": 0.13863139063525615
     },
     {
       "L": 100,
       "N_L": 10000,
-      "delta_mean": 0.012482051483886083,
-      "delta_max": 0.025079948315222034,
-      "delta_cov": 0.13371879680009666,
-      "hausdorff_sampled": 0.13371879680009666,
-      "diagonalization_seconds": 360.5814644759521
+      "diagonalization_seconds": 360.5814644759521,
+      "delta_coverage": 0.13371879680009666
     }
   ],
   "power_law_fits": {
-    "delta_mean": {
-      "alpha": -0.0061551100997519915,
-      "prefactor": 0.012141120913867846,
-      "fit_from_L": 30,
-      "points": 8
-    },
-    "delta_max": {
-      "alpha": -0.004403938954477186,
-      "prefactor": 0.024591014736191713,
-      "fit_from_L": 30,
-      "points": 8
-    },
-    "delta_cov": {
+    "delta_coverage": {
       "alpha": 0.4755228383130875,
       "prefactor": 1.205518645761261,
       "fit_from_L": 30,
       "points": 8
     }
-  }
+  },
+  "metric_note": "delta_coverage is the directed sampled distance from the RootGap reference cloud to the finite-size eigenvalue set; it is not the symmetric Hausdorff distance."
 }

@@ -292,27 +292,20 @@ diagonalization. Dense diagonalization cost grows cubically in the matrix
 dimension, so increase the largest `L` only when CPU time and memory allow.
 
 The reference is the sampled inside-energy cloud from the matching canonical
-GPU RootGap spectrum. The script reports:
-
-- `delta_mean`: mean distance from each finite-size eigenvalue to its nearest
-  reference point;
-- `delta_max`: largest such finite-size-to-reference distance;
-- `delta_cov`: largest distance from any sampled reference point to its
-  nearest finite-size eigenvalue;
-- `hausdorff_sampled`: the maximum of `delta_max` and `delta_cov`.
-
-These coverage and Hausdorff values are relative to the sampled RootGap cloud;
-they are not certified suprema over a continuous spectrum. Energy-grid spacing,
-RootGap resolution, and the classification threshold affect the estimates.
-Unresolved RootGap energies are excluded by the inside mask. A resolution
-floor in the reference can limit the measured decay and the fitted exponents.
+GPU RootGap spectrum. The script reports `delta_coverage`, the largest
+distance from any sampled reference point to its nearest finite-size
+eigenvalue. This is a directed coverage error, not the symmetric Hausdorff
+distance. It is computed against the sampled RootGap cloud, not as a certified
+supremum over a continuous spectrum. Energy-grid spacing, RootGap resolution,
+and the classification threshold affect the estimate; unresolved RootGap
+energies are excluded by the inside mask.
 
 Each run writes one eigenvalue NPZ per `L`, plus
 `finite_size_scaling.csv`, `finite_size_scaling.json`, and PNG/PDF plots under
-`results/finite_size_scaling/<model>/`. The
-figure has one log-log panel for each directed error and a least-squares
-power-law fit over `L >= --fit-from` (default `L=30`). It reports the signed
-exponent in `Delta ~ L^(-alpha)`; a negative exponent means the error grows over
+`results/finite_size_scaling/<model>/`. The figure plots `delta_coverage`
+against `1/L` on log-log axes using red points, with a least-squares power-law
+fit over `L >= --fit-from` (default `L=30`). It reports the signed exponent in
+`Delta_coverage ~ L^(-alpha)`; a negative exponent means the error grows over
 the fitted range. Check fit stability against the fit range and reference-grid
 resolution before interpreting an exponent quantitatively.
 

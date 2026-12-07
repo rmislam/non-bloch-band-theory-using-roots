@@ -13,6 +13,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.ticker import NullFormatter
 import numpy as np
 from scipy.linalg import eigvals
 from scipy.spatial import cKDTree
@@ -93,6 +94,42 @@ def fit_power_law(sizes: np.ndarray, values: np.ndarray, fit_from: int) -> dict:
             "fit_from_L": int(fit_from), "points": int(np.count_nonzero(valid))}
 
 
+def plot_scaling(model_name: str, output: Path, sizes: np.ndarray,
+                 records: list[dict], fits: dict, fit_from: int) -> None:
+    """Write the directed spectral coverage error against inverse size."""
+    fig, ax = plt.subplots(figsize=(6.2, 4.4))
+    fig.subplots_adjust(left=0.15, right=0.97, top=0.89, bottom=0.14)
+    inverse_sizes = 1.0 / sizes
+    y = np.asarray([record["delta_coverage"] for record in records])
+    ax.loglog(inverse_sizes, y, "o", color="#d62728", ms=5)
+    fit = fits["delta_coverage"]
+    x_limits = (0.008, 0.12)
+    if fit["alpha"] is not None:
+        x_fit = np.geomspace(*x_limits, 200)
+        ax.loglog(x_fit, fit["prefactor"] * x_fit ** fit["alpha"], "--",
+                  color="black")
+    ax.set_xlabel(r"$1/L$", fontsize=16)
+    ax.set_ylabel(r"$\Delta_{\rm coverage}$", fontsize=16)
+    ax.set_xlim(*x_limits)
+    ax.set_xticks([0.01, 0.03, 0.1])
+    ax.set_xticklabels(["0.01", "0.03", "0.10"])
+    ax.xaxis.set_minor_formatter(NullFormatter())
+    ax.tick_params(axis="x", which="minor", labelbottom=False)
+    ax.set_yticks([0.1, 0.15, 0.2, 0.3])
+    ax.set_yticklabels(["0.10", "0.15", "0.20", "0.30"])
+    ax.yaxis.set_minor_formatter(NullFormatter())
+    ax.tick_params(axis="both", which="major", labelsize=13)
+    ax.tick_params(axis="y", which="minor", labelleft=False)
+    ax.grid(False)
+    titles = {"short_range": "Short-range 2D model",
+              "long_range": "Long-range 2D model"}
+    fig.suptitle(titles.get(model_name, model_name.replace("_", " ")),
+                 x=0.56, y=0.97, fontsize=19)
+    fig.savefig(output / "finite_size_scaling.png", dpi=220)
+    fig.savefig(output / "finite_size_scaling.pdf")
+    plt.close(fig)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("model", choices=("short_range", "long_range"))
@@ -101,6 +138,8 @@ def main() -> None:
     parser.add_argument("--sizes", type=int, nargs="+", default=DEFAULT_SIZES)
     parser.add_argument("--fit-from", type=int, default=30, help="smallest L included in log-log fit")
     parser.add_argument("--output-dir", type=Path, default=None)
+    parser.add_argument("--plot-only", action="store_true",
+                        help="regenerate plots from the existing canonical JSON without rerunning diagonalizations")
     args = parser.parse_args()
     if args.output_dir is None and (args.reference is not None
                                     or tuple(args.sizes) != DEFAULT_SIZES
@@ -113,6 +152,37 @@ def main() -> None:
     output = args.output_dir or finite_size_dir(args.model)
     output.mkdir(parents=True, exist_ok=True)
 
+    if args.plot_only:
+        summary_path = output / "finite_size_scaling.json"
+        if not summary_path.exists():
+            parser.error(f"cannot plot without existing results at {summary_path}")
+        summary = json.loads(summary_path.read_text())
+        if summary.get("model") != args.model:
+            parser.error(f"existing results at {summary_path} are for {summary.get('model')}")
+        records = summary["sizes"]
+        sizes = np.asarray([record["L"] for record in records], dtype=int)
+        # Migrate older summaries, keeping only the requested coverage metric.
+        for record in records:
+            if "delta_coverage" not in record:
+                record["delta_coverage"] = record["delta_cov"]
+            for key in ("delta_cov", "delta_mean", "delta_max", "hausdorff_sampled"):
+                record.pop(key, None)
+        fits = {"delta_coverage": fit_power_law(
+            sizes, np.asarray([record["delta_coverage"] for record in records]), args.fit_from)}
+        summary["sizes"] = records
+        summary["power_law_fits"] = fits
+        summary["metric_note"] = (
+            "delta_coverage is the directed sampled distance from the RootGap reference cloud "
+            "to the finite-size eigenvalue set; it is not the symmetric Hausdorff distance.")
+        summary_path.write_text(json.dumps(summary, indent=2) + "\n")
+        with (output / "finite_size_scaling.csv").open("w", newline="") as stream:
+            writer = csv.DictWriter(stream, fieldnames=list(records[0]))
+            writer.writeheader()
+            writer.writerows(records)
+        plot_scaling(args.model, output, sizes, records, fits, args.fit_from)
+        print(f"Regenerated plots from saved data in {output}")
+        return
+
     model = load_2d_model(args.model)
     reference, reference_info = load_reference(reference_path)
     records = []
@@ -120,31 +190,25 @@ def main() -> None:
         t0 = time.perf_counter()
         values = eigvals(build_obc_hamiltonian(model, int(L)), check_finite=False, overwrite_a=True)
         elapsed = time.perf_counter() - t0
-        # Sigma_L -> Sigma_infty directed error (mean and maximum).
-        to_limit = nearest_distances(values, reference)
         # Sampled Sigma_infty -> Sigma_L directed coverage error.
         from_limit = nearest_distances(reference, values)
         records.append({"L": int(L), "N_L": int(values.size),
-                        "delta_mean": float(np.mean(to_limit)),
-                        "delta_max": float(np.max(to_limit)),
-                        "delta_cov": float(np.max(from_limit)),
-                        "hausdorff_sampled": float(max(np.max(to_limit), np.max(from_limit))),
+                        "delta_coverage": float(np.max(from_limit)),
                         "diagonalization_seconds": float(elapsed)})
         np.savez_compressed(output / f"{args.model}_L{L}_spectrum.npz",
                             energy=values, L=np.int64(L), model=args.model)
         print(f"{args.model} L={L:>3} N={values.size:>5} "
-              f"mean={np.mean(to_limit):.6g} max={np.max(to_limit):.6g} "
-              f"cov={np.max(from_limit):.6g} time={elapsed:.2f}s", flush=True)
+              f"coverage={np.max(from_limit):.6g} time={elapsed:.2f}s", flush=True)
 
-    metrics = ("delta_mean", "delta_max", "delta_cov")
-    fits = {key: fit_power_law(sizes, np.asarray([r[key] for r in records]), args.fit_from)
-            for key in metrics}
+    fits = {"delta_coverage": fit_power_law(
+        sizes, np.asarray([r["delta_coverage"] for r in records]), args.fit_from)}
     summary = {"model": args.model, "boundary_conditions": "open square, L by L sites",
                "hamiltonian": "H[r,r+(dx,dy)] += TERMS[(dx,dy)] when both sites are inside",
                "reference": reference_info,
                "model_terms": {str(k): [float(complex(v).real), float(complex(v).imag)]
                                for k, v in model.TERMS.items()},
-               "reference_sampling_note": "RootGap grid inside points approximate Sigma_infty; reported coverage and Hausdorff values are relative to this sampled set. The maximum finite-to-reference distance can be limited by energy-grid spacing; a nondecaying fit indicates the reference resolution floor has been reached, not a physical exponent.",
+               "reference_sampling_note": "RootGap grid inside points approximate Sigma_infty; delta_coverage is the directed distance from this sampled reference cloud to the finite-size eigenvalue set, not the symmetric Hausdorff distance.",
+               "metric_note": "delta_coverage is the largest nearest-eigenvalue distance over sampled RootGap inside energies.",
                "sizes": records, "power_law_fits": fits}
     (output / "finite_size_scaling.json").write_text(json.dumps(summary, indent=2) + "\n")
     with (output / "finite_size_scaling.csv").open("w", newline="") as stream:
@@ -152,26 +216,7 @@ def main() -> None:
         writer.writeheader()
         writer.writerows(records)
 
-    fig, axes = plt.subplots(1, 3, figsize=(11.2, 3.7), constrained_layout=True)
-    labels = {"delta_mean": r"$\Delta_{\rm mean}$", "delta_max": r"$\Delta_{\rm max}$",
-              "delta_cov": r"$\Delta_{\rm cov}$"}
-    colors = {"delta_mean": "#2878b5", "delta_max": "#d9534f", "delta_cov": "#32945a"}
-    for ax, key in zip(axes, metrics):
-        y = np.asarray([r[key] for r in records])
-        ax.loglog(sizes, y, "o", color=colors[key], ms=5, label="exact diagonalization")
-        fit = fits[key]
-        if fit["alpha"] is not None:
-            xx = sizes[sizes >= args.fit_from]
-            ax.loglog(xx, fit["prefactor"] * xx ** (-fit["alpha"]), "--", color="black",
-                      label=rf"fit: $L^{{-{fit['alpha']:.2f}}}$")
-        ax.set_xlabel(r"linear size $L$")
-        ax.set_ylabel(labels[key])
-        ax.grid(True, which="both", alpha=0.22)
-        ax.legend(frameon=False, fontsize=8)
-    fig.suptitle(f"{args.model.replace('_', ' ')} OBC spectral convergence")
-    fig.savefig(output / "finite_size_scaling.png", dpi=220)
-    fig.savefig(output / "finite_size_scaling.pdf")
-    plt.close(fig)
+    plot_scaling(args.model, output, sizes, records, fits, args.fit_from)
     print(f"Wrote results to {output}")
 
 
