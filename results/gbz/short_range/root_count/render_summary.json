@@ -21,36 +21,36 @@
   "grid_size": 450,
   "support_radius_radians": 0.425,
   "expanded_corner_radius_radians": 0.65,
-  "source_vertices": 59441,
+  "source_vertices": 59427,
   "finite_display_pixels": [
     202500,
     202500
   ],
   "pixels_using_expanded_corner_support": 638,
   "corner_nearest_vertex_distances_radians": [
-    0.5977995347374089,
-    0.5977995347374089,
-    0.5977995347374089,
-    0.5977995347374089
+    0.5977995347302345,
+    0.5977995347302345,
+    0.5977995347302345,
+    0.5977995347302345
   ],
   "interpolated_corner_heights": [
     [
-      -0.10241664172928797,
-      -0.10241664172928797,
-      -0.10241664172928797,
-      -0.10241664172928797
+      -0.10241664169501591,
+      -0.10241664169501591,
+      -0.10241664169501591,
+      -0.10241664169501591
     ],
     [
-      -0.09303188295166395,
-      -0.09303188295166395,
-      -0.09303188295166395,
-      -0.09303188295166395
+      -0.09303188295329148,
+      -0.09303188295329148,
+      -0.09303188295329148,
+      -0.09303188295329148
     ]
   ],
   "periodic_edge_max_abs_mismatch": [
     {
       "kx": 1.6653345369377348e-16,
-      "ky": 3.885780586188048e-16
+      "ky": 2.7755575615628914e-16
     },
     {
       "kx": 5.551115123125783e-17,
@@ -59,7 +59,7 @@
   ],
   "output_directory": "/home/russ/dev/non-hermitian-band-theory/combined_obc_gbz_handoff_20261127/amoebic-spectra-and-gbz-via-roots-final/results/gbz",
   "note": "Interpolation-only display copy. Ordinary interpolation support is retained except within the periodic corner patch, where the declared expanded support fills the corners. Values outside the accepted mesh convex hull or distance limits remain blank.",
-  "seconds": 18.606192247010767,
+  "seconds": 18.55308757768944,
   "boundary_outline_linewidth_points": 0.7,
   "boundary_outline_clip_on": false,
   "axis_labels_upright": true,

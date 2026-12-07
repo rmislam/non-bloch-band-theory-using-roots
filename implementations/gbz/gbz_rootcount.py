@@ -292,7 +292,7 @@ def gpu_seed_solve(energies,model,n=256,sweeps=64,batch=1024):
         factors=xp.exp(mu[:,other,None,None]*powers[None,None,:,other]+1j*theta[None,:,None]*powers[None,None,:,other])
         a=xp.einsum('bnp,bp,pk->bnk',factors,c,selectors[axis])
         lead=a[...,-1];safe=xp.where(xp.abs(lead)>1e-280,lead,1e-280+0j)
-        desc=-a[...,:degree][...,::-1]/safe[...,None]
+        desc=a[...,:degree][...,::-1]/safe[...,None]
         roots=polynomial_roots(desc,degree)
         logs=xp.sort(xp.log(xp.maximum(xp.abs(roots),1e-280)).reshape((len(c),n*degree)),axis=-1)
         rank=order*n;center=.5*(logs[:,rank-1]+logs[:,rank])

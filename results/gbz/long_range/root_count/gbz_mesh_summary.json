@@ -1,13 +1,13 @@
 {
   "model": "long_range",
-  "accepted_energies": 10372,
-  "phase_vertices": 61344,
-  "triangles": 118247,
-  "max_midpoint_characteristic_error": 0.00995560205095283,
+  "accepted_energies": 10371,
+  "phase_vertices": 61332,
+  "triangles": 118240,
+  "max_midpoint_characteristic_error": 0.009955602461928231,
   "rejected_triangle_counts": {
     "energy_gap": 302,
-    "phase_seam": 1513,
-    "midpoint_residual": 106
+    "phase_seam": 1519,
+    "midpoint_residual": 113
   },
   "mesh_file": "gbz_mesh.npz"
 }

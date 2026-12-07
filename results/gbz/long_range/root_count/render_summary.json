@@ -21,7 +21,7 @@
   "grid_size": 450,
   "support_radius_radians": 0.425,
   "expanded_corner_radius_radians": 0.65,
-  "source_vertices": 61142,
+  "source_vertices": 61132,
   "finite_display_pixels": [
     202500,
     202500
@@ -35,16 +35,16 @@
   ],
   "interpolated_corner_heights": [
     [
-      -0.10210040099990272,
-      -0.10210040099990272,
-      -0.10210040099990272,
-      -0.10210040099990272
+      -0.1021004010005164,
+      -0.10210040100051639,
+      -0.10210040100051637,
+      -0.10210040100051639
     ],
     [
-      -0.09539809425078453,
-      -0.09539809425078452,
-      -0.09539809425078452,
-      -0.09539809425078453
+      -0.09539809425124018,
+      -0.09539809425124018,
+      -0.09539809425124018,
+      -0.09539809425124018
     ]
   ],
   "periodic_edge_max_abs_mismatch": [
@@ -59,7 +59,7 @@
   ],
   "output_directory": "/home/russ/dev/non-hermitian-band-theory/combined_obc_gbz_handoff_20261127/amoebic-spectra-and-gbz-via-roots-final/results/gbz",
   "note": "Interpolation-only display copy. Ordinary interpolation support is retained except within the periodic corner patch, where the declared expanded support fills the corners. Values outside the accepted mesh convex hull or distance limits remain blank.",
-  "seconds": 19.414389078971,
+  "seconds": 18.50166978035122,
   "boundary_outline_linewidth_points": 0.7,
   "boundary_outline_clip_on": false,
   "axis_labels_upright": true,

@@ -89,18 +89,18 @@
   "stochastic_energy_selection": false,
   "energy_specific_rules": false,
   "energies": 10820,
-  "accepted_energies": 10372,
-  "zero_count_no_phase_root_energies": 440,
+  "accepted_energies": 10371,
+  "zero_count_no_phase_root_energies": 449,
   "unresolved_energies": 0,
-  "nonaccepted_energies": 448,
-  "regular_phase_points": 61344,
+  "nonaccepted_energies": 449,
+  "regular_phase_points": 61332,
   "gpu": {
     "device": "cuda:0",
     "jax": "0.10.2",
     "phase_samples": 256,
     "sweeps": 64,
     "energy_batch": 1024,
-    "seconds_including_jit": 699.9255341929384,
+    "seconds_including_jit": 697.4346012081951,
     "uses_potential": false,
     "conditional_degrees": [
       4,
@@ -113,23 +113,23 @@
     "method": "batched fixed-iteration Durand-Kerner roots and phase-pooled root-modulus order statistics"
   },
   "workers": 8,
-  "total_seconds": 760.1273314328864,
-  "max_gradient": 1.996868460626655e-09,
-  "max_characteristic_residual": 3.5497814865557583e-12,
+  "total_seconds": 740.1349983229302,
+  "max_gradient": 1.9965830190963047e-09,
+  "max_characteristic_residual": 3.5497856450819232e-12,
   "mu_range": {
     "min": [
-      -0.3051049506783954,
-      -0.22375277645695238
+      -0.30510495068020616,
+      -0.2237527764564874
     ],
     "max": [
-      -0.08426721925100326,
-      -0.08997318525150579
+      -0.08426721925664193,
+      -0.0899731852513248
     ]
   },
   "ronkin_values_evaluated": 0,
   "conjugation_reuse": false,
   "xy_exchange_or_equal_radius_constraint": false,
-  "source_sha256": "cd705476aafcbf76612028e2b4ebd23abd8f979187c5eac81f4e35272e2db065",
+  "source_sha256": "4594343c3520eab290e8860af8f45d34e9c9d2e5467cce91e1f7568f4dd5e0ce",
   "fresh_root_gap_calculation": true,
   "reused_gbz_data": false
 }
