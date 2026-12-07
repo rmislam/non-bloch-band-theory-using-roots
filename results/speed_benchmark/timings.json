@@ -1,0 +1,1810 @@
+{
+  "schema_version": 1,
+  "benchmark": "ten-model literature speed benchmark",
+  "grid_name": "uniform_10model_d205_interior_d305_balanced",
+  "grid_file": "speed_benchmark/literature_models/grid_settings.py",
+  "generated_at_utc": "2026-12-06T23:05:01.959127+00:00",
+  "model_count": 10,
+  "energies_per_model": 100,
+  "unique_energy_count": 1000,
+  "solver_energy_evaluations": 4000,
+  "3d_rootgap_resolution": {
+    "radius_count_per_axis": 64,
+    "phase_count_per_transverse_axis": 64,
+    "log_radius_window": [
+      -4.0,
+      1.0
+    ]
+  },
+  "3d_ronkin_resolution": {
+    "phase_sides_global_opt_cert": [
+      64,
+      128,
+      2048
+    ],
+    "mu_grid_side": 12,
+    "mu_window": [
+      -4.0,
+      1.0
+    ],
+    "flatness_tolerance": 1e-10
+  },
+  "timing_convention": "warmup/setup, scan, and their sum are reported per model; each scan evaluates the same 100 energies.",
+  "invocation_wall_seconds": [
+    {
+      "dimension": "2d",
+      "backend": "cpu",
+      "model": "D2-01",
+      "wall_seconds": 4.25835132971406
+    },
+    {
+      "dimension": "2d",
+      "backend": "cpu",
+      "model": "D2-02",
+      "wall_seconds": 4.334105795249343
+    },
+    {
+      "dimension": "2d",
+      "backend": "cpu",
+      "model": "D2-03",
+      "wall_seconds": 4.276682697702199
+    },
+    {
+      "dimension": "2d",
+      "backend": "cpu",
+      "model": "D2-04",
+      "wall_seconds": 4.787550061941147
+    },
+    {
+      "dimension": "2d",
+      "backend": "cpu",
+      "model": "D2-05",
+      "wall_seconds": 16.435008715372533
+    },
+    {
+      "dimension": "2d",
+      "backend": "gpu",
+      "model": "D2-01",
+      "wall_seconds": 6.234897866845131
+    },
+    {
+      "dimension": "2d",
+      "backend": "gpu",
+      "model": "D2-02",
+      "wall_seconds": 6.461534203961492
+    },
+    {
+      "dimension": "2d",
+      "backend": "gpu",
+      "model": "D2-03",
+      "wall_seconds": 6.10781322279945
+    },
+    {
+      "dimension": "2d",
+      "backend": "gpu",
+      "model": "D2-04",
+      "wall_seconds": 6.080936048179865
+    },
+    {
+      "dimension": "2d",
+      "backend": "gpu",
+      "model": "D2-05",
+      "wall_seconds": 14.862368267960846
+    },
+    {
+      "dimension": "3d",
+      "backend": "cpu",
+      "model": "D3-01",
+      "wall_seconds": 3501.7022233190946
+    },
+    {
+      "dimension": "3d",
+      "backend": "cpu",
+      "model": "D3-02",
+      "wall_seconds": 4786.007551476825
+    },
+    {
+      "dimension": "3d",
+      "backend": "cpu",
+      "model": "D3-03",
+      "wall_seconds": 4078.797836605925
+    },
+    {
+      "dimension": "3d",
+      "backend": "cpu",
+      "model": "D3-04",
+      "wall_seconds": 4079.720174862072
+    },
+    {
+      "dimension": "3d",
+      "backend": "cpu",
+      "model": "D3-05",
+      "wall_seconds": 3502.138754495885
+    },
+    {
+      "dimension": "3d",
+      "backend": "gpu",
+      "model": "D3-01",
+      "wall_seconds": 368.2642293688841
+    },
+    {
+      "dimension": "3d",
+      "backend": "gpu",
+      "model": "D3-02",
+      "wall_seconds": 859.1781539213844
+    },
+    {
+      "dimension": "3d",
+      "backend": "gpu",
+      "model": "D3-03",
+      "wall_seconds": 752.8644564081915
+    },
+    {
+      "dimension": "3d",
+      "backend": "gpu",
+      "model": "D3-04",
+      "wall_seconds": 752.1788476388901
+    },
+    {
+      "dimension": "3d",
+      "backend": "gpu",
+      "model": "D3-05",
+      "wall_seconds": 371.1074130758643
+    }
+  ],
+  "aggregate_solver_timings": {
+    "2d_cpu_rootgap": {
+      "warmup_seconds": 1.6982389171607792,
+      "scan_seconds": 4.219175188802183,
+      "total_seconds": 5.917414105962962
+    },
+    "2d_cpu_ronkin": {
+      "warmup_seconds": 6.81177223008126,
+      "scan_seconds": 18.313260222785175,
+      "total_seconds": 25.125032452866435
+    },
+    "2d_gpu_rootgap": {
+      "warmup_seconds": 4.416255598887801,
+      "scan_seconds": 0.5212322338484228,
+      "total_seconds": 4.937487832736224
+    },
+    "2d_gpu_ronkin": {
+      "warmup_seconds": 15.975940854288638,
+      "scan_seconds": 14.367724392563105,
+      "total_seconds": 30.343665246851742
+    },
+    "3d_cpu_rootgap": {
+      "warmup_seconds": 25.51831068377942,
+      "scan_seconds": 2447.173724850174,
+      "total_seconds": 2472.6920355339535
+    },
+    "3d_cpu_ronkin": {
+      "warmup_seconds": 241.4372696573846,
+      "scan_seconds": 17225.932766238227,
+      "total_seconds": 17467.370035895612
+    },
+    "3d_gpu_rootgap": {
+      "warmup_seconds": 80.71952583035454,
+      "scan_seconds": 76.50866407714784,
+      "total_seconds": 157.22818990750238
+    },
+    "3d_gpu_ronkin": {
+      "warmup_seconds": 140.61762632755563,
+      "scan_seconds": 2795.4048948832788,
+      "total_seconds": 2936.0225212108344
+    }
+  },
+  "models": [
+    {
+      "model_id": "D2-01",
+      "dimension": "2d",
+      "energy_count": 100,
+      "grid": {
+        "center": {
+          "re": 2.0,
+          "im": 0.0
+        },
+        "spacing": {
+          "real": 0.373,
+          "imag": 0.0747
+        },
+        "real_bounds": [
+          0.3215,
+          3.6785
+        ],
+        "imag_bounds": [
+          -0.33615,
+          0.33615
+        ]
+      },
+      "solvers": {
+        "cpu_rootgap": {
+          "device": "cpu:0",
+          "warmup_seconds": 0.13354212790727615,
+          "scan_seconds": 0.26093373680487275,
+          "total_seconds": 0.3944758647121489,
+          "settings": {
+            "radius_count_per_axis": 513,
+            "phase_count": 64,
+            "phase_shift": 0.5,
+            "log_radius_window": [
+              0.75,
+              0.75
+            ],
+            "root_tolerance": 1e-10,
+            "root_method": "JAX closed-form roots / companion eigenvalues with residual validation",
+            "gap_threshold": 0.0016,
+            "batch_size": 1
+          },
+          "inside_count": 36,
+          "outside_count": 64,
+          "unresolved_count": 0,
+          "unresolved_indices": []
+        },
+        "cpu_ronkin": {
+          "device": "cpu:0",
+          "warmup_seconds": 1.2086462611332536,
+          "scan_seconds": 2.0607787161134183,
+          "total_seconds": 3.269424977246672,
+          "settings": {
+            "phase_sides_global_opt_cert": [
+              64,
+              128,
+              4096
+            ],
+            "phase_shifts": [
+              0.3,
+              0.7
+            ],
+            "mu_global_grid_side": 33,
+            "mu_window": [
+              -0.75,
+              0.75
+            ],
+            "global_candidates": 4,
+            "fixed_gradient_iterations": 48,
+            "finite_difference_step": 0.01,
+            "flatness_steps": [
+              0.000732421875,
+              0.00146484375
+            ],
+            "flatness_tolerance": 1e-10,
+            "batch_size": 1,
+            "integrated_axis_swapped": false
+          },
+          "inside_count": 36,
+          "outside_count": 64,
+          "unresolved_count": 0,
+          "unresolved_indices": []
+        },
+        "gpu_rootgap": {
+          "device": "cuda:0",
+          "warmup_seconds": 0.5661505861207843,
+          "scan_seconds": 0.03660304797813296,
+          "total_seconds": 0.6027536340989172,
+          "settings": {
+            "radius_count_per_axis": 513,
+            "phase_count": 64,
+            "phase_shift": 0.5,
+            "log_radius_window": [
+              -0.75,
+              0.75
+            ],
+            "root_tolerance": 1e-10,
+            "root_method": "JAX closed-form roots / companion eigenvalues with residual validation",
+            "gap_threshold": 0.0016,
+            "batch_size": 100
+          },
+          "inside_count": 36,
+          "outside_count": 64,
+          "unresolved_count": 0,
+          "unresolved_indices": []
+        },
+        "gpu_ronkin": {
+          "device": "cuda:0",
+          "warmup_seconds": 2.5184177197515965,
+          "scan_seconds": 2.206150721758604,
+          "total_seconds": 4.7245684415102005,
+          "settings": {
+            "phase_sides_global_opt_cert": [
+              64,
+              128,
+              4096
+            ],
+            "phase_shifts": [
+              0.3,
+              0.7
+            ],
+            "mu_global_grid_side": 33,
+            "mu_window": [
+              -0.75,
+              0.75
+            ],
+            "global_candidates": 4,
+            "fixed_gradient_iterations": 48,
+            "finite_difference_step": 0.01,
+            "flatness_steps": [
+              0.000732421875,
+              0.00146484375
+            ],
+            "flatness_tolerance": 1e-10,
+            "batch_size": 100,
+            "integrated_axis_swapped": false
+          },
+          "inside_count": 36,
+          "outside_count": 64,
+          "unresolved_count": 0,
+          "unresolved_indices": []
+        }
+      },
+      "inside_counts": {
+        "cpu_rootgap": 36,
+        "cpu_ronkin": 36,
+        "gpu_rootgap": 36,
+        "gpu_ronkin": 36
+      }
+    },
+    {
+      "model_id": "D2-02",
+      "dimension": "2d",
+      "energy_count": 100,
+      "grid": {
+        "center": {
+          "re": 0.0,
+          "im": 0.0
+        },
+        "spacing": {
+          "real": 0.42,
+          "imag": 0.0754
+        },
+        "real_bounds": [
+          -1.89,
+          1.89
+        ],
+        "imag_bounds": [
+          -0.3393,
+          0.3393
+        ]
+      },
+      "solvers": {
+        "cpu_rootgap": {
+          "device": "cpu:0",
+          "warmup_seconds": 0.14189648209139705,
+          "scan_seconds": 0.26674495497718453,
+          "total_seconds": 0.4086414370685816,
+          "settings": {
+            "radius_count_per_axis": 513,
+            "phase_count": 64,
+            "phase_shift": 0.5,
+            "log_radius_window": [
+              0.75,
+              0.75
+            ],
+            "root_tolerance": 1e-10,
+            "root_method": "JAX closed-form roots / companion eigenvalues with residual validation",
+            "gap_threshold": 0.0016,
+            "batch_size": 1
+          },
+          "inside_count": 36,
+          "outside_count": 64,
+          "unresolved_count": 0,
+          "unresolved_indices": []
+        },
+        "cpu_ronkin": {
+          "device": "cpu:0",
+          "warmup_seconds": 1.2477943049743772,
+          "scan_seconds": 2.0753718079067767,
+          "total_seconds": 3.323166112881154,
+          "settings": {
+            "phase_sides_global_opt_cert": [
+              64,
+              128,
+              4096
+            ],
+            "phase_shifts": [
+              0.3,
+              0.7
+            ],
+            "mu_global_grid_side": 33,
+            "mu_window": [
+              -0.75,
+              0.75
+            ],
+            "global_candidates": 4,
+            "fixed_gradient_iterations": 48,
+            "finite_difference_step": 0.01,
+            "flatness_steps": [
+              0.000732421875,
+              0.00146484375
+            ],
+            "flatness_tolerance": 1e-10,
+            "batch_size": 1,
+            "integrated_axis_swapped": false
+          },
+          "inside_count": 36,
+          "outside_count": 64,
+          "unresolved_count": 0,
+          "unresolved_indices": []
+        },
+        "gpu_rootgap": {
+          "device": "cuda:0",
+          "warmup_seconds": 0.6990017327480018,
+          "scan_seconds": 0.04535509319975972,
+          "total_seconds": 0.7443568259477615,
+          "settings": {
+            "radius_count_per_axis": 513,
+            "phase_count": 64,
+            "phase_shift": 0.5,
+            "log_radius_window": [
+              -0.75,
+              0.75
+            ],
+            "root_tolerance": 1e-10,
+            "root_method": "JAX closed-form roots / companion eigenvalues with residual validation",
+            "gap_threshold": 0.0016,
+            "batch_size": 100
+          },
+          "inside_count": 36,
+          "outside_count": 64,
+          "unresolved_count": 0,
+          "unresolved_indices": []
+        },
+        "gpu_ronkin": {
+          "device": "cuda:0",
+          "warmup_seconds": 2.6054388619959354,
+          "scan_seconds": 2.25133838923648,
+          "total_seconds": 4.856777251232415,
+          "settings": {
+            "phase_sides_global_opt_cert": [
+              64,
+              128,
+              4096
+            ],
+            "phase_shifts": [
+              0.3,
+              0.7
+            ],
+            "mu_global_grid_side": 33,
+            "mu_window": [
+              -0.75,
+              0.75
+            ],
+            "global_candidates": 4,
+            "fixed_gradient_iterations": 48,
+            "finite_difference_step": 0.01,
+            "flatness_steps": [
+              0.000732421875,
+              0.00146484375
+            ],
+            "flatness_tolerance": 1e-10,
+            "batch_size": 100,
+            "integrated_axis_swapped": false
+          },
+          "inside_count": 36,
+          "outside_count": 64,
+          "unresolved_count": 0,
+          "unresolved_indices": []
+        }
+      },
+      "inside_counts": {
+        "cpu_rootgap": 36,
+        "cpu_ronkin": 36,
+        "gpu_rootgap": 36,
+        "gpu_ronkin": 36
+      }
+    },
+    {
+      "model_id": "D2-03",
+      "dimension": "2d",
+      "energy_count": 100,
+      "grid": {
+        "center": {
+          "re": 1.49,
+          "im": 0.0
+        },
+        "spacing": {
+          "real": 0.735,
+          "imag": 0.235
+        },
+        "real_bounds": [
+          -1.8175,
+          4.7975
+        ],
+        "imag_bounds": [
+          -1.0575,
+          1.0575
+        ]
+      },
+      "solvers": {
+        "cpu_rootgap": {
+          "device": "cpu:0",
+          "warmup_seconds": 0.13448867620900273,
+          "scan_seconds": 0.2281924206763506,
+          "total_seconds": 0.3626810968853533,
+          "settings": {
+            "radius_count_per_axis": 513,
+            "phase_count": 64,
+            "phase_shift": 0.5,
+            "log_radius_window": [
+              0.75,
+              0.75
+            ],
+            "root_tolerance": 1e-10,
+            "root_method": "JAX closed-form roots / companion eigenvalues with residual validation",
+            "gap_threshold": 0.0016,
+            "batch_size": 1
+          },
+          "inside_count": 48,
+          "outside_count": 52,
+          "unresolved_count": 0,
+          "unresolved_indices": []
+        },
+        "cpu_ronkin": {
+          "device": "cpu:0",
+          "warmup_seconds": 1.2686133407987654,
+          "scan_seconds": 2.0251327930018306,
+          "total_seconds": 3.293746133800596,
+          "settings": {
+            "phase_sides_global_opt_cert": [
+              64,
+              128,
+              4096
+            ],
+            "phase_shifts": [
+              0.3,
+              0.7
+            ],
+            "mu_global_grid_side": 33,
+            "mu_window": [
+              -0.75,
+              0.75
+            ],
+            "global_candidates": 4,
+            "fixed_gradient_iterations": 48,
+            "finite_difference_step": 0.01,
+            "flatness_steps": [
+              0.000732421875,
+              0.00146484375
+            ],
+            "flatness_tolerance": 1e-10,
+            "batch_size": 1,
+            "integrated_axis_swapped": false
+          },
+          "inside_count": 48,
+          "outside_count": 52,
+          "unresolved_count": 0,
+          "unresolved_indices": []
+        },
+        "gpu_rootgap": {
+          "device": "cuda:0",
+          "warmup_seconds": 0.41464977199211717,
+          "scan_seconds": 0.03190261125564575,
+          "total_seconds": 0.4465523832477629,
+          "settings": {
+            "radius_count_per_axis": 513,
+            "phase_count": 64,
+            "phase_shift": 0.5,
+            "log_radius_window": [
+              -0.75,
+              0.75
+            ],
+            "root_tolerance": 1e-10,
+            "root_method": "JAX closed-form roots / companion eigenvalues with residual validation",
+            "gap_threshold": 0.0016,
+            "batch_size": 100
+          },
+          "inside_count": 48,
+          "outside_count": 52,
+          "unresolved_count": 0,
+          "unresolved_indices": []
+        },
+        "gpu_ronkin": {
+          "device": "cuda:0",
+          "warmup_seconds": 2.561235414352268,
+          "scan_seconds": 2.2254045982845128,
+          "total_seconds": 4.786640012636781,
+          "settings": {
+            "phase_sides_global_opt_cert": [
+              64,
+              128,
+              4096
+            ],
+            "phase_shifts": [
+              0.3,
+              0.7
+            ],
+            "mu_global_grid_side": 33,
+            "mu_window": [
+              -0.75,
+              0.75
+            ],
+            "global_candidates": 4,
+            "fixed_gradient_iterations": 48,
+            "finite_difference_step": 0.01,
+            "flatness_steps": [
+              0.000732421875,
+              0.00146484375
+            ],
+            "flatness_tolerance": 1e-10,
+            "batch_size": 100,
+            "integrated_axis_swapped": false
+          },
+          "inside_count": 48,
+          "outside_count": 52,
+          "unresolved_count": 0,
+          "unresolved_indices": []
+        }
+      },
+      "inside_counts": {
+        "cpu_rootgap": 48,
+        "cpu_ronkin": 48,
+        "gpu_rootgap": 48,
+        "gpu_ronkin": 48
+      }
+    },
+    {
+      "model_id": "D2-04",
+      "dimension": "2d",
+      "energy_count": 100,
+      "grid": {
+        "center": {
+          "re": 0.0,
+          "im": 0.0
+        },
+        "spacing": {
+          "real": 0.4,
+          "imag": 0.354
+        },
+        "real_bounds": [
+          -1.8,
+          1.8
+        ],
+        "imag_bounds": [
+          -1.593,
+          1.593
+        ]
+      },
+      "solvers": {
+        "cpu_rootgap": {
+          "device": "cpu:0",
+          "warmup_seconds": 0.3860924420878291,
+          "scan_seconds": 0.7106225350871682,
+          "total_seconds": 1.0967149771749973,
+          "settings": {
+            "radius_count_per_axis": 513,
+            "phase_count": 64,
+            "phase_shift": 0.5,
+            "log_radius_window": [
+              0.75,
+              0.75
+            ],
+            "root_tolerance": 1e-10,
+            "root_method": "JAX closed-form roots / companion eigenvalues with residual validation",
+            "gap_threshold": 0.0016,
+            "batch_size": 1
+          },
+          "inside_count": 64,
+          "outside_count": 36,
+          "unresolved_count": 0,
+          "unresolved_indices": []
+        },
+        "cpu_ronkin": {
+          "device": "cpu:0",
+          "warmup_seconds": 1.1479890951886773,
+          "scan_seconds": 1.9551501646637917,
+          "total_seconds": 3.103139259852469,
+          "settings": {
+            "phase_sides_global_opt_cert": [
+              64,
+              128,
+              4096
+            ],
+            "phase_shifts": [
+              0.3,
+              0.7
+            ],
+            "mu_global_grid_side": 33,
+            "mu_window": [
+              -0.75,
+              0.75
+            ],
+            "global_candidates": 4,
+            "fixed_gradient_iterations": 48,
+            "finite_difference_step": 0.01,
+            "flatness_steps": [
+              0.000732421875,
+              0.00146484375
+            ],
+            "flatness_tolerance": 1e-10,
+            "batch_size": 1,
+            "integrated_axis_swapped": true
+          },
+          "inside_count": 64,
+          "outside_count": 36,
+          "unresolved_count": 0,
+          "unresolved_indices": []
+        },
+        "gpu_rootgap": {
+          "device": "cuda:0",
+          "warmup_seconds": 0.7293594242073596,
+          "scan_seconds": 0.1100281453691423,
+          "total_seconds": 0.8393875695765018,
+          "settings": {
+            "radius_count_per_axis": 513,
+            "phase_count": 64,
+            "phase_shift": 0.5,
+            "log_radius_window": [
+              -0.75,
+              0.75
+            ],
+            "root_tolerance": 1e-10,
+            "root_method": "JAX closed-form roots / companion eigenvalues with residual validation",
+            "gap_threshold": 0.0016,
+            "batch_size": 100
+          },
+          "inside_count": 64,
+          "outside_count": 36,
+          "unresolved_count": 0,
+          "unresolved_indices": []
+        },
+        "gpu_ronkin": {
+          "device": "cuda:0",
+          "warmup_seconds": 2.3637499222531915,
+          "scan_seconds": 2.042267831042409,
+          "total_seconds": 4.4060177532956,
+          "settings": {
+            "phase_sides_global_opt_cert": [
+              64,
+              128,
+              4096
+            ],
+            "phase_shifts": [
+              0.3,
+              0.7
+            ],
+            "mu_global_grid_side": 33,
+            "mu_window": [
+              -0.75,
+              0.75
+            ],
+            "global_candidates": 4,
+            "fixed_gradient_iterations": 48,
+            "finite_difference_step": 0.01,
+            "flatness_steps": [
+              0.000732421875,
+              0.00146484375
+            ],
+            "flatness_tolerance": 1e-10,
+            "batch_size": 100,
+            "integrated_axis_swapped": true
+          },
+          "inside_count": 64,
+          "outside_count": 36,
+          "unresolved_count": 0,
+          "unresolved_indices": []
+        }
+      },
+      "inside_counts": {
+        "cpu_rootgap": 64,
+        "cpu_ronkin": 64,
+        "gpu_rootgap": 64,
+        "gpu_ronkin": 64
+      }
+    },
+    {
+      "model_id": "D2-05",
+      "dimension": "2d",
+      "energy_count": 100,
+      "grid": {
+        "center": {
+          "re": 0.682,
+          "im": 0.012
+        },
+        "spacing": {
+          "real": 0.0015,
+          "imag": 0.00012
+        },
+        "real_bounds": [
+          0.67525,
+          0.68875
+        ],
+        "imag_bounds": [
+          0.01146,
+          0.01254
+        ]
+      },
+      "solvers": {
+        "cpu_rootgap": {
+          "device": "cpu:0",
+          "warmup_seconds": 0.9022191888652742,
+          "scan_seconds": 2.7526815412566066,
+          "total_seconds": 3.6549007301218808,
+          "settings": {
+            "radius_count_per_axis": 513,
+            "phase_count": 64,
+            "phase_shift": 0.5,
+            "log_radius_window": [
+              0.75,
+              0.75
+            ],
+            "root_tolerance": 1e-10,
+            "root_method": "JAX closed-form roots / companion eigenvalues with residual validation",
+            "gap_threshold": 0.0016,
+            "batch_size": 1
+          },
+          "inside_count": 100,
+          "outside_count": 0,
+          "unresolved_count": 0,
+          "unresolved_indices": []
+        },
+        "cpu_ronkin": {
+          "device": "cpu:0",
+          "warmup_seconds": 1.9387292279861867,
+          "scan_seconds": 10.196826741099358,
+          "total_seconds": 12.135555969085544,
+          "settings": {
+            "phase_sides_global_opt_cert": [
+              64,
+              128,
+              4096
+            ],
+            "phase_shifts": [
+              0.3,
+              0.7
+            ],
+            "mu_global_grid_side": 33,
+            "mu_window": [
+              -0.75,
+              0.75
+            ],
+            "global_candidates": 4,
+            "fixed_gradient_iterations": 48,
+            "finite_difference_step": 0.01,
+            "flatness_steps": [
+              0.000732421875,
+              0.00146484375
+            ],
+            "flatness_tolerance": 1e-10,
+            "batch_size": 1,
+            "integrated_axis_swapped": false
+          },
+          "inside_count": 100,
+          "outside_count": 0,
+          "unresolved_count": 0,
+          "unresolved_indices": []
+        },
+        "gpu_rootgap": {
+          "device": "cuda:0",
+          "warmup_seconds": 2.0070940838195384,
+          "scan_seconds": 0.29734333604574203,
+          "total_seconds": 2.3044374198652804,
+          "settings": {
+            "radius_count_per_axis": 513,
+            "phase_count": 64,
+            "phase_shift": 0.5,
+            "log_radius_window": [
+              -0.75,
+              0.75
+            ],
+            "root_tolerance": 1e-10,
+            "root_method": "JAX closed-form roots / companion eigenvalues with residual validation",
+            "gap_threshold": 0.0016,
+            "batch_size": 100
+          },
+          "inside_count": 100,
+          "outside_count": 0,
+          "unresolved_count": 0,
+          "unresolved_indices": []
+        },
+        "gpu_ronkin": {
+          "device": "cuda:0",
+          "warmup_seconds": 5.927098935935646,
+          "scan_seconds": 5.642562852241099,
+          "total_seconds": 11.569661788176745,
+          "settings": {
+            "phase_sides_global_opt_cert": [
+              64,
+              128,
+              4096
+            ],
+            "phase_shifts": [
+              0.3,
+              0.7
+            ],
+            "mu_global_grid_side": 33,
+            "mu_window": [
+              -0.75,
+              0.75
+            ],
+            "global_candidates": 4,
+            "fixed_gradient_iterations": 48,
+            "finite_difference_step": 0.01,
+            "flatness_steps": [
+              0.000732421875,
+              0.00146484375
+            ],
+            "flatness_tolerance": 1e-10,
+            "batch_size": 100,
+            "integrated_axis_swapped": false
+          },
+          "inside_count": 100,
+          "outside_count": 0,
+          "unresolved_count": 0,
+          "unresolved_indices": []
+        }
+      },
+      "inside_counts": {
+        "cpu_rootgap": 100,
+        "cpu_ronkin": 100,
+        "gpu_rootgap": 100,
+        "gpu_ronkin": 100
+      }
+    },
+    {
+      "model_id": "D3-01",
+      "dimension": "3d",
+      "energy_count": 100,
+      "grid": {
+        "center": {
+          "re": 0.0,
+          "im": 0.0072
+        },
+        "spacing": {
+          "real": 2.5,
+          "imag": 0.0002
+        },
+        "real_bounds": [
+          -11.25,
+          11.25
+        ],
+        "imag_bounds": [
+          0.0063,
+          0.0081
+        ]
+      },
+      "solvers": {
+        "cpu_rootgap": {
+          "device": "cpu:0",
+          "warmup_seconds": 3.814316077157855,
+          "scan_seconds": 360.1320452429354,
+          "total_seconds": 363.9463613200933,
+          "settings": {
+            "radius_count_per_axis": 64,
+            "phase_count_per_transverse_axis": 64,
+            "phase_pairs_per_conditional_polynomial": 4096,
+            "phase_shift": 0.5,
+            "coordinate_phase_offsets": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "log_radius_window": [
+              -4.0,
+              1.0
+            ],
+            "root_tolerance": 1e-10,
+            "root_method": "JAX direct formulas for degrees one and two; Cardano/Ferrari candidates with degree-specific Newton polishing, residual/Vieta audit, and Aberth fallback for degrees three and four",
+            "gap_threshold": 0.0016,
+            "energy_batch_size": 1
+          },
+          "inside_count": 40,
+          "outside_count": 60,
+          "unresolved_count": 0,
+          "unresolved_indices": []
+        },
+        "cpu_ronkin": {
+          "device": "cpu:0",
+          "warmup_seconds": 43.68802881613374,
+          "scan_seconds": 3092.6758270589635,
+          "total_seconds": 3136.363855875097,
+          "settings": {
+            "exact_ronkin_axis": "x",
+            "phase_sides_global_opt_cert": [
+              64,
+              128,
+              2048
+            ],
+            "phase_points_per_transverse_torus": [
+              4096,
+              16384,
+              4194304
+            ],
+            "phase_shifts": [
+              0.3,
+              0.7
+            ],
+            "mu_grid_side": 12,
+            "mu_window": [
+              -4.0,
+              1.0
+            ],
+            "global_candidates": 4,
+            "fixed_gradient_iterations": 48,
+            "finite_difference_step": 0.01,
+            "flatness_steps": [
+              0.000732421875,
+              0.00146484375
+            ],
+            "flatness_tolerance": 1e-10,
+            "certification_point_batch_size": 1,
+            "energy_batch_size": 1
+          },
+          "inside_count": 40,
+          "outside_count": 60,
+          "unresolved_count": 0,
+          "unresolved_indices": []
+        },
+        "gpu_rootgap": {
+          "device": "cuda:0",
+          "warmup_seconds": 17.20262486487627,
+          "scan_seconds": 16.51516875391826,
+          "total_seconds": 33.71779361879453,
+          "settings": {
+            "radius_count_per_axis": 64,
+            "phase_count_per_transverse_axis": 64,
+            "phase_pairs_per_conditional_polynomial": 4096,
+            "phase_shift": 0.5,
+            "coordinate_phase_offsets": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "log_radius_window": [
+              -4.0,
+              1.0
+            ],
+            "root_tolerance": 1e-10,
+            "root_method": "JAX direct formulas for degrees one and two; Cardano/Ferrari candidates with degree-specific Newton polishing, residual/Vieta audit, and Aberth fallback for degrees three and four",
+            "gap_threshold": 0.0016,
+            "energy_batch_size": 100
+          },
+          "inside_count": 40,
+          "outside_count": 60,
+          "unresolved_count": 0,
+          "unresolved_indices": []
+        },
+        "gpu_ronkin": {
+          "device": "cuda:0",
+          "warmup_seconds": 21.522061622701585,
+          "scan_seconds": 311.31823500059545,
+          "total_seconds": 332.84029662329704,
+          "settings": {
+            "exact_ronkin_axis": "x",
+            "phase_sides_global_opt_cert": [
+              64,
+              128,
+              2048
+            ],
+            "phase_points_per_transverse_torus": [
+              4096,
+              16384,
+              4194304
+            ],
+            "phase_shifts": [
+              0.3,
+              0.7
+            ],
+            "mu_grid_side": 12,
+            "mu_window": [
+              -4.0,
+              1.0
+            ],
+            "global_candidates": 4,
+            "fixed_gradient_iterations": 48,
+            "finite_difference_step": 0.01,
+            "flatness_steps": [
+              0.000732421875,
+              0.00146484375
+            ],
+            "flatness_tolerance": 1e-10,
+            "certification_point_batch_size": 1,
+            "energy_batch_size": 2
+          },
+          "inside_count": 40,
+          "outside_count": 60,
+          "unresolved_count": 0,
+          "unresolved_indices": []
+        }
+      },
+      "inside_counts": {
+        "cpu_rootgap": 40,
+        "cpu_ronkin": 40,
+        "gpu_rootgap": 40,
+        "gpu_ronkin": 40
+      }
+    },
+    {
+      "model_id": "D3-02",
+      "dimension": "3d",
+      "energy_count": 100,
+      "grid": {
+        "center": {
+          "re": 0.75,
+          "im": 0.475
+        },
+        "spacing": {
+          "real": 1.5,
+          "imag": 0.0002
+        },
+        "real_bounds": [
+          -6.0,
+          7.5
+        ],
+        "imag_bounds": [
+          0.4741,
+          0.4759
+        ]
+      },
+      "solvers": {
+        "cpu_rootgap": {
+          "device": "cpu:0",
+          "warmup_seconds": 8.352298606187105,
+          "scan_seconds": 812.3340185843408,
+          "total_seconds": 820.6863171905279,
+          "settings": {
+            "radius_count_per_axis": 64,
+            "phase_count_per_transverse_axis": 64,
+            "phase_pairs_per_conditional_polynomial": 4096,
+            "phase_shift": 0.5,
+            "coordinate_phase_offsets": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "log_radius_window": [
+              -4.0,
+              1.0
+            ],
+            "root_tolerance": 1e-10,
+            "root_method": "JAX direct formulas for degrees one and two; Cardano/Ferrari candidates with degree-specific Newton polishing, residual/Vieta audit, and Aberth fallback for degrees three and four",
+            "gap_threshold": 0.0016,
+            "energy_batch_size": 1
+          },
+          "inside_count": 30,
+          "outside_count": 70,
+          "unresolved_count": 0,
+          "unresolved_indices": []
+        },
+        "cpu_ronkin": {
+          "device": "cpu:0",
+          "warmup_seconds": 52.95187366427854,
+          "scan_seconds": 3909.9600260006264,
+          "total_seconds": 3962.911899664905,
+          "settings": {
+            "exact_ronkin_axis": "x",
+            "phase_sides_global_opt_cert": [
+              64,
+              128,
+              2048
+            ],
+            "phase_points_per_transverse_torus": [
+              4096,
+              16384,
+              4194304
+            ],
+            "phase_shifts": [
+              0.3,
+              0.7
+            ],
+            "mu_grid_side": 12,
+            "mu_window": [
+              -4.0,
+              1.0
+            ],
+            "global_candidates": 4,
+            "fixed_gradient_iterations": 48,
+            "finite_difference_step": 0.01,
+            "flatness_steps": [
+              0.000732421875,
+              0.00146484375
+            ],
+            "flatness_tolerance": 1e-10,
+            "certification_point_batch_size": 1,
+            "energy_batch_size": 1
+          },
+          "inside_count": 30,
+          "outside_count": 70,
+          "unresolved_count": 0,
+          "unresolved_indices": []
+        },
+        "gpu_rootgap": {
+          "device": "cuda:0",
+          "warmup_seconds": 15.334015687927604,
+          "scan_seconds": 14.182077534962445,
+          "total_seconds": 29.51609322289005,
+          "settings": {
+            "radius_count_per_axis": 64,
+            "phase_count_per_transverse_axis": 64,
+            "phase_pairs_per_conditional_polynomial": 4096,
+            "phase_shift": 0.5,
+            "coordinate_phase_offsets": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "log_radius_window": [
+              -4.0,
+              1.0
+            ],
+            "root_tolerance": 1e-10,
+            "root_method": "JAX direct formulas for degrees one and two; Cardano/Ferrari candidates with degree-specific Newton polishing, residual/Vieta audit, and Aberth fallback for degrees three and four",
+            "gap_threshold": 0.0016,
+            "energy_batch_size": 100
+          },
+          "inside_count": 30,
+          "outside_count": 70,
+          "unresolved_count": 0,
+          "unresolved_indices": []
+        },
+        "gpu_ronkin": {
+          "device": "cuda:0",
+          "warmup_seconds": 32.59531377675012,
+          "scan_seconds": 794.2119596689008,
+          "total_seconds": 826.8072734456509,
+          "settings": {
+            "exact_ronkin_axis": "x",
+            "phase_sides_global_opt_cert": [
+              64,
+              128,
+              2048
+            ],
+            "phase_points_per_transverse_torus": [
+              4096,
+              16384,
+              4194304
+            ],
+            "phase_shifts": [
+              0.3,
+              0.7
+            ],
+            "mu_grid_side": 12,
+            "mu_window": [
+              -4.0,
+              1.0
+            ],
+            "global_candidates": 4,
+            "fixed_gradient_iterations": 48,
+            "finite_difference_step": 0.01,
+            "flatness_steps": [
+              0.000732421875,
+              0.00146484375
+            ],
+            "flatness_tolerance": 1e-10,
+            "certification_point_batch_size": 1,
+            "energy_batch_size": 2
+          },
+          "inside_count": 30,
+          "outside_count": 70,
+          "unresolved_count": 0,
+          "unresolved_indices": []
+        }
+      },
+      "inside_counts": {
+        "cpu_rootgap": 30,
+        "cpu_ronkin": 30,
+        "gpu_rootgap": 30,
+        "gpu_ronkin": 30
+      }
+    },
+    {
+      "model_id": "D3-03",
+      "dimension": "3d",
+      "energy_count": 100,
+      "grid": {
+        "center": {
+          "re": 0.0,
+          "im": 0.0
+        },
+        "spacing": {
+          "real": 1.1,
+          "imag": 0.27
+        },
+        "real_bounds": [
+          -4.95,
+          4.95
+        ],
+        "imag_bounds": [
+          -1.215,
+          1.215
+        ]
+      },
+      "solvers": {
+        "cpu_rootgap": {
+          "device": "cpu:0",
+          "warmup_seconds": 4.792243840172887,
+          "scan_seconds": 458.5628209700808,
+          "total_seconds": 463.3550648102537,
+          "settings": {
+            "radius_count_per_axis": 64,
+            "phase_count_per_transverse_axis": 64,
+            "phase_pairs_per_conditional_polynomial": 4096,
+            "phase_shift": 0.5,
+            "coordinate_phase_offsets": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "log_radius_window": [
+              -4.0,
+              1.0
+            ],
+            "root_tolerance": 1e-10,
+            "root_method": "JAX direct formulas for degrees one and two; Cardano/Ferrari candidates with degree-specific Newton polishing, residual/Vieta audit, and Aberth fallback for degrees three and four",
+            "gap_threshold": 0.0016,
+            "energy_batch_size": 1
+          },
+          "inside_count": 50,
+          "outside_count": 50,
+          "unresolved_count": 0,
+          "unresolved_indices": []
+        },
+        "cpu_ronkin": {
+          "device": "cpu:0",
+          "warmup_seconds": 50.557304026093334,
+          "scan_seconds": 3563.298737040721,
+          "total_seconds": 3613.856041066814,
+          "settings": {
+            "exact_ronkin_axis": "x",
+            "phase_sides_global_opt_cert": [
+              64,
+              128,
+              2048
+            ],
+            "phase_points_per_transverse_torus": [
+              4096,
+              16384,
+              4194304
+            ],
+            "phase_shifts": [
+              0.3,
+              0.7
+            ],
+            "mu_grid_side": 12,
+            "mu_window": [
+              -4.0,
+              1.0
+            ],
+            "global_candidates": 4,
+            "fixed_gradient_iterations": 48,
+            "finite_difference_step": 0.01,
+            "flatness_steps": [
+              0.000732421875,
+              0.00146484375
+            ],
+            "flatness_tolerance": 1e-10,
+            "certification_point_batch_size": 1,
+            "energy_batch_size": 1
+          },
+          "inside_count": 50,
+          "outside_count": 50,
+          "unresolved_count": 0,
+          "unresolved_indices": []
+        },
+        "gpu_rootgap": {
+          "device": "cuda:0",
+          "warmup_seconds": 15.019804458133876,
+          "scan_seconds": 14.196031920146197,
+          "total_seconds": 29.215836378280073,
+          "settings": {
+            "radius_count_per_axis": 64,
+            "phase_count_per_transverse_axis": 64,
+            "phase_pairs_per_conditional_polynomial": 4096,
+            "phase_shift": 0.5,
+            "coordinate_phase_offsets": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "log_radius_window": [
+              -4.0,
+              1.0
+            ],
+            "root_tolerance": 1e-10,
+            "root_method": "JAX direct formulas for degrees one and two; Cardano/Ferrari candidates with degree-specific Newton polishing, residual/Vieta audit, and Aberth fallback for degrees three and four",
+            "gap_threshold": 0.0016,
+            "energy_batch_size": 100
+          },
+          "inside_count": 50,
+          "outside_count": 50,
+          "unresolved_count": 0,
+          "unresolved_indices": []
+        },
+        "gpu_ronkin": {
+          "device": "cuda:0",
+          "warmup_seconds": 32.74060734687373,
+          "scan_seconds": 688.9216371099465,
+          "total_seconds": 721.6622444568202,
+          "settings": {
+            "exact_ronkin_axis": "x",
+            "phase_sides_global_opt_cert": [
+              64,
+              128,
+              2048
+            ],
+            "phase_points_per_transverse_torus": [
+              4096,
+              16384,
+              4194304
+            ],
+            "phase_shifts": [
+              0.3,
+              0.7
+            ],
+            "mu_grid_side": 12,
+            "mu_window": [
+              -4.0,
+              1.0
+            ],
+            "global_candidates": 4,
+            "fixed_gradient_iterations": 48,
+            "finite_difference_step": 0.01,
+            "flatness_steps": [
+              0.000732421875,
+              0.00146484375
+            ],
+            "flatness_tolerance": 1e-10,
+            "certification_point_batch_size": 1,
+            "energy_batch_size": 2
+          },
+          "inside_count": 50,
+          "outside_count": 50,
+          "unresolved_count": 0,
+          "unresolved_indices": []
+        }
+      },
+      "inside_counts": {
+        "cpu_rootgap": 50,
+        "cpu_ronkin": 50,
+        "gpu_rootgap": 50,
+        "gpu_ronkin": 50
+      }
+    },
+    {
+      "model_id": "D3-04",
+      "dimension": "3d",
+      "energy_count": 100,
+      "grid": {
+        "center": {
+          "re": 0.127,
+          "im": 0.0168
+        },
+        "spacing": {
+          "real": 1.41,
+          "imag": 0.187
+        },
+        "real_bounds": [
+          -6.218,
+          6.472
+        ],
+        "imag_bounds": [
+          -0.8247,
+          0.8583
+        ]
+      },
+      "solvers": {
+        "cpu_rootgap": {
+          "device": "cpu:0",
+          "warmup_seconds": 4.763421676121652,
+          "scan_seconds": 459.20496335066855,
+          "total_seconds": 463.9683850267902,
+          "settings": {
+            "radius_count_per_axis": 64,
+            "phase_count_per_transverse_axis": 64,
+            "phase_pairs_per_conditional_polynomial": 4096,
+            "phase_shift": 0.5,
+            "coordinate_phase_offsets": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "log_radius_window": [
+              -4.0,
+              1.0
+            ],
+            "root_tolerance": 1e-10,
+            "root_method": "JAX direct formulas for degrees one and two; Cardano/Ferrari candidates with degree-specific Newton polishing, residual/Vieta audit, and Aberth fallback for degrees three and four",
+            "gap_threshold": 0.0016,
+            "energy_batch_size": 1
+          },
+          "inside_count": 47,
+          "outside_count": 53,
+          "unresolved_count": 0,
+          "unresolved_indices": []
+        },
+        "cpu_ronkin": {
+          "device": "cpu:0",
+          "warmup_seconds": 50.44244631519541,
+          "scan_seconds": 3563.70648425119,
+          "total_seconds": 3614.1489305663854,
+          "settings": {
+            "exact_ronkin_axis": "x",
+            "phase_sides_global_opt_cert": [
+              64,
+              128,
+              2048
+            ],
+            "phase_points_per_transverse_torus": [
+              4096,
+              16384,
+              4194304
+            ],
+            "phase_shifts": [
+              0.3,
+              0.7
+            ],
+            "mu_grid_side": 12,
+            "mu_window": [
+              -4.0,
+              1.0
+            ],
+            "global_candidates": 4,
+            "fixed_gradient_iterations": 48,
+            "finite_difference_step": 0.01,
+            "flatness_steps": [
+              0.000732421875,
+              0.00146484375
+            ],
+            "flatness_tolerance": 1e-10,
+            "certification_point_batch_size": 1,
+            "energy_batch_size": 1
+          },
+          "inside_count": 47,
+          "outside_count": 53,
+          "unresolved_count": 0,
+          "unresolved_indices": []
+        },
+        "gpu_rootgap": {
+          "device": "cuda:0",
+          "warmup_seconds": 14.779793416149914,
+          "scan_seconds": 13.965898375026882,
+          "total_seconds": 28.745691791176796,
+          "settings": {
+            "radius_count_per_axis": 64,
+            "phase_count_per_transverse_axis": 64,
+            "phase_pairs_per_conditional_polynomial": 4096,
+            "phase_shift": 0.5,
+            "coordinate_phase_offsets": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "log_radius_window": [
+              -4.0,
+              1.0
+            ],
+            "root_tolerance": 1e-10,
+            "root_method": "JAX direct formulas for degrees one and two; Cardano/Ferrari candidates with degree-specific Newton polishing, residual/Vieta audit, and Aberth fallback for degrees three and four",
+            "gap_threshold": 0.0016,
+            "energy_batch_size": 100
+          },
+          "inside_count": 47,
+          "outside_count": 53,
+          "unresolved_count": 0,
+          "unresolved_indices": []
+        },
+        "gpu_ronkin": {
+          "device": "cuda:0",
+          "warmup_seconds": 32.48169283522293,
+          "scan_seconds": 688.9782315110788,
+          "total_seconds": 721.4599243463017,
+          "settings": {
+            "exact_ronkin_axis": "x",
+            "phase_sides_global_opt_cert": [
+              64,
+              128,
+              2048
+            ],
+            "phase_points_per_transverse_torus": [
+              4096,
+              16384,
+              4194304
+            ],
+            "phase_shifts": [
+              0.3,
+              0.7
+            ],
+            "mu_grid_side": 12,
+            "mu_window": [
+              -4.0,
+              1.0
+            ],
+            "global_candidates": 4,
+            "fixed_gradient_iterations": 48,
+            "finite_difference_step": 0.01,
+            "flatness_steps": [
+              0.000732421875,
+              0.00146484375
+            ],
+            "flatness_tolerance": 1e-10,
+            "certification_point_batch_size": 1,
+            "energy_batch_size": 2
+          },
+          "inside_count": 47,
+          "outside_count": 53,
+          "unresolved_count": 0,
+          "unresolved_indices": []
+        }
+      },
+      "inside_counts": {
+        "cpu_rootgap": 47,
+        "cpu_ronkin": 47,
+        "gpu_rootgap": 47,
+        "gpu_ronkin": 47
+      }
+    },
+    {
+      "model_id": "D3-05",
+      "dimension": "3d",
+      "energy_count": 100,
+      "grid": {
+        "center": {
+          "re": 0.0,
+          "im": 0.0
+        },
+        "spacing": {
+          "real": 0.8,
+          "imag": 0.05
+        },
+        "real_bounds": [
+          -3.6,
+          3.6
+        ],
+        "imag_bounds": [
+          -0.225,
+          0.225
+        ]
+      },
+      "solvers": {
+        "cpu_rootgap": {
+          "device": "cpu:0",
+          "warmup_seconds": 3.7960304841399193,
+          "scan_seconds": 356.93987670214847,
+          "total_seconds": 360.7359071862884,
+          "settings": {
+            "radius_count_per_axis": 64,
+            "phase_count_per_transverse_axis": 64,
+            "phase_pairs_per_conditional_polynomial": 4096,
+            "phase_shift": 0.5,
+            "coordinate_phase_offsets": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "log_radius_window": [
+              -4.0,
+              1.0
+            ],
+            "root_tolerance": 1e-10,
+            "root_method": "JAX direct formulas for degrees one and two; Cardano/Ferrari candidates with degree-specific Newton polishing, residual/Vieta audit, and Aberth fallback for degrees three and four",
+            "gap_threshold": 0.0016,
+            "energy_batch_size": 1
+          },
+          "inside_count": 40,
+          "outside_count": 60,
+          "unresolved_count": 0,
+          "unresolved_indices": []
+        },
+        "cpu_ronkin": {
+          "device": "cpu:0",
+          "warmup_seconds": 43.797616835683584,
+          "scan_seconds": 3096.2916918867268,
+          "total_seconds": 3140.0893087224104,
+          "settings": {
+            "exact_ronkin_axis": "x",
+            "phase_sides_global_opt_cert": [
+              64,
+              128,
+              2048
+            ],
+            "phase_points_per_transverse_torus": [
+              4096,
+              16384,
+              4194304
+            ],
+            "phase_shifts": [
+              0.3,
+              0.7
+            ],
+            "mu_grid_side": 12,
+            "mu_window": [
+              -4.0,
+              1.0
+            ],
+            "global_candidates": 4,
+            "fixed_gradient_iterations": 48,
+            "finite_difference_step": 0.01,
+            "flatness_steps": [
+              0.000732421875,
+              0.00146484375
+            ],
+            "flatness_tolerance": 1e-10,
+            "certification_point_batch_size": 1,
+            "energy_batch_size": 1
+          },
+          "inside_count": 40,
+          "outside_count": 60,
+          "unresolved_count": 0,
+          "unresolved_indices": []
+        },
+        "gpu_rootgap": {
+          "device": "cuda:0",
+          "warmup_seconds": 18.383287403266877,
+          "scan_seconds": 17.649487493094057,
+          "total_seconds": 36.032774896360934,
+          "settings": {
+            "radius_count_per_axis": 64,
+            "phase_count_per_transverse_axis": 64,
+            "phase_pairs_per_conditional_polynomial": 4096,
+            "phase_shift": 0.5,
+            "coordinate_phase_offsets": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "log_radius_window": [
+              -4.0,
+              1.0
+            ],
+            "root_tolerance": 1e-10,
+            "root_method": "JAX direct formulas for degrees one and two; Cardano/Ferrari candidates with degree-specific Newton polishing, residual/Vieta audit, and Aberth fallback for degrees three and four",
+            "gap_threshold": 0.0016,
+            "energy_batch_size": 100
+          },
+          "inside_count": 40,
+          "outside_count": 60,
+          "unresolved_count": 0,
+          "unresolved_indices": []
+        },
+        "gpu_ronkin": {
+          "device": "cuda:0",
+          "warmup_seconds": 21.277950746007264,
+          "scan_seconds": 311.97483159275725,
+          "total_seconds": 333.2527823387645,
+          "settings": {
+            "exact_ronkin_axis": "x",
+            "phase_sides_global_opt_cert": [
+              64,
+              128,
+              2048
+            ],
+            "phase_points_per_transverse_torus": [
+              4096,
+              16384,
+              4194304
+            ],
+            "phase_shifts": [
+              0.3,
+              0.7
+            ],
+            "mu_grid_side": 12,
+            "mu_window": [
+              -4.0,
+              1.0
+            ],
+            "global_candidates": 4,
+            "fixed_gradient_iterations": 48,
+            "finite_difference_step": 0.01,
+            "flatness_steps": [
+              0.000732421875,
+              0.00146484375
+            ],
+            "flatness_tolerance": 1e-10,
+            "certification_point_batch_size": 1,
+            "energy_batch_size": 2
+          },
+          "inside_count": 40,
+          "outside_count": 60,
+          "unresolved_count": 0,
+          "unresolved_indices": []
+        }
+      },
+      "inside_counts": {
+        "cpu_rootgap": 40,
+        "cpu_ronkin": 40,
+        "gpu_rootgap": 40,
+        "gpu_ronkin": 40
+      }
+    }
+  ],
+  "end_to_end_wall_seconds": 23125.81992491614
+}

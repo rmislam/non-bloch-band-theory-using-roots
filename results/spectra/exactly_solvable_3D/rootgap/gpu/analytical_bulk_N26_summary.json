@@ -1,0 +1,9 @@
+{
+  "system_size_per_direction": 26,
+  "energy_count": 31250,
+  "expected_energy_count": 31250,
+  "formula": "E_{m,+/-}=+/-sqrt(sum_j[a_j c_j+1+2 sqrt(a_j)sqrt(c_j) cos(m_j*pi/N)])",
+  "k_indices": "m_j=1,...,25",
+  "degeneracies_retained": true,
+  "output_file": "analytical_bulk_N26.npz"
+}

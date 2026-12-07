@@ -1,0 +1,43 @@
+{
+  "model": "3D exactly solvable cubic model; dispersive factor only",
+  "solver": "RootGap3D fixed-grid GPU solver",
+  "rootgap_root_method": "jax_gpu_polynomial_roots",
+  "device": "cuda:0",
+  "grid_shape": [
+    161,
+    201
+  ],
+  "energy_count": 32361,
+  "energy_grid": {
+    "real": [
+      -2.4,
+      2.4,
+      0.02400000000000002
+    ],
+    "imag": [
+      -0.9,
+      0.9,
+      0.011249999999999982
+    ]
+  },
+  "solver_energy_transform": "E^2 - C",
+  "radius_count_per_axis": 64,
+  "phase_count_per_transverse_axis": 64,
+  "log_radius_window": [
+    -4.0,
+    1.0
+  ],
+  "phase_shift": 0.5,
+  "root_tolerance": 1e-10,
+  "root_method": "JAX closed-form quadratic roots; Cardano/Ferrari with audited fallback for higher degrees",
+  "gap_threshold": 0.0016,
+  "energy_batch_size": 100,
+  "warmup_seconds": 18.44304646924138,
+  "scan_seconds": 5727.142200263217,
+  "total_seconds": 5745.5852467324585,
+  "status_counts": {
+    "inside": 10594,
+    "outside": 21767
+  },
+  "pilot": false
+}

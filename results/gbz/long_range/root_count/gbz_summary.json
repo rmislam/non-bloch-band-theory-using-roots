@@ -1,0 +1,135 @@
+{
+  "model": "long_range",
+  "terms": {
+    "(1, 0)": [
+      1.2,
+      0.0
+    ],
+    "(-1, 0)": [
+      0.8,
+      0.0
+    ],
+    "(0, 1)": [
+      1.2,
+      0.0
+    ],
+    "(0, -1)": [
+      0.8,
+      0.0
+    ],
+    "(1, 1)": [
+      0.5,
+      0.0
+    ],
+    "(1, -1)": [
+      0.5,
+      0.0
+    ],
+    "(-1, 1)": [
+      0.5,
+      0.0
+    ],
+    "(-1, -1)": [
+      0.5,
+      0.0
+    ],
+    "(2, 0)": [
+      0.18,
+      0.0
+    ],
+    "(-2, 0)": [
+      0.09,
+      0.0
+    ],
+    "(2, 1)": [
+      0.0,
+      0.045
+    ],
+    "(-2, -1)": [
+      0.025,
+      0.0
+    ]
+  },
+  "energy_source": "saved OBC inside-mask energies",
+  "obc_spectrum_path": "/home/russ/dev/non-hermitian-band-theory/combined_obc_gbz_handoff_20261127/amoebic-spectra-and-gbz-via-roots-final/results/spectra/long_range/rootgap/gpu/long_range_rootgap_spectrum.npz",
+  "obc_spectrum_sha256": "c66b8fbc3727999b85bc9982153cd71aaab9c64165169b9d528625781a2f51a3",
+  "obc_summary_path": "/home/russ/dev/non-hermitian-band-theory/combined_obc_gbz_handoff_20261127/amoebic-spectra-and-gbz-via-roots-final/results/spectra/long_range/rootgap/gpu/long_range_rootgap_summary.json",
+  "obc_grid_shape": [
+    341,
+    193
+  ],
+  "obc_grid_count": 65813,
+  "obc_inside_mask_sha256": "0d2c96d06b2a706c27b1dd6cc8203582f2a4d71921b8cc61028d3a767c25636d",
+  "obc_inside_count": 10820,
+  "selected_energy_count": 10820,
+  "outside_energy_count_skipped": 54993,
+  "selected_energy_indexing": "row-major flat indices from OBC inside mask; recorded per case as obc_grid_flat_index",
+  "selected_energy_range": {
+    "real": [
+      -2.15,
+      6.2
+    ],
+    "imag": [
+      -0.395,
+      0.44
+    ]
+  },
+  "root_count_grid_settings": {
+    "gpu_conditional_phase_samples": 256,
+    "cpu_initial_side": 8,
+    "audit_side_low": 12,
+    "audit_side_high": 20,
+    "fallback_side": 14,
+    "final_side": 24,
+    "validation_side_low": 24,
+    "validation_side_high": 36
+  },
+  "uniform_single_pass": false,
+  "adaptive_energy_refinement": false,
+  "stochastic_energy_selection": false,
+  "energy_specific_rules": false,
+  "energies": 10820,
+  "accepted_energies": 10372,
+  "zero_count_no_phase_root_energies": 440,
+  "unresolved_energies": 0,
+  "nonaccepted_energies": 448,
+  "regular_phase_points": 61344,
+  "gpu": {
+    "device": "cuda:0",
+    "jax": "0.10.2",
+    "phase_samples": 256,
+    "sweeps": 64,
+    "energy_batch": 1024,
+    "seconds_including_jit": 699.9255341929384,
+    "uses_potential": false,
+    "conditional_degrees": [
+      4,
+      2
+    ],
+    "negative_orders": [
+      2,
+      1
+    ],
+    "method": "batched fixed-iteration Durand-Kerner roots and phase-pooled root-modulus order statistics"
+  },
+  "workers": 8,
+  "total_seconds": 760.1273314328864,
+  "max_gradient": 1.996868460626655e-09,
+  "max_characteristic_residual": 3.5497814865557583e-12,
+  "mu_range": {
+    "min": [
+      -0.3051049506783954,
+      -0.22375277645695238
+    ],
+    "max": [
+      -0.08426721925100326,
+      -0.08997318525150579
+    ]
+  },
+  "ronkin_values_evaluated": 0,
+  "conjugation_reuse": false,
+  "xy_exchange_or_equal_radius_constraint": false,
+  "source_sha256": "cd705476aafcbf76612028e2b4ebd23abd8f979187c5eac81f4e35272e2db065",
+  "fresh_root_gap_calculation": true,
+  "reused_gbz_data": false
+}

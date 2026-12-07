@@ -1,0 +1,20 @@
+{
+  "continuum_reference": "exact E^2 rectangle from example_models/exactly_solvable_3D/model.py",
+  "rootgap_grid_shape": [
+    161,
+    201
+  ],
+  "rootgap_energy_count": 32361,
+  "rootgap_status_counts": {
+    "inside": 10594,
+    "outside": 21767
+  },
+  "reference_inside_count": 10152,
+  "agreement_count": 31919,
+  "disagreement_count": 442,
+  "false_inside_count": 442,
+  "false_outside_count": 0,
+  "unresolved_count": 0,
+  "finite_analytical_energy_count": 31250,
+  "finite_analytical_size_per_direction": 26
+}

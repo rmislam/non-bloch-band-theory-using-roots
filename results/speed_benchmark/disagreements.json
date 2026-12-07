@@ -1,0 +1,427 @@
+{
+  "schema_version": 1,
+  "benchmark": "ten-model literature speed benchmark",
+  "grid_name": "uniform_10model_d205_interior_d305_balanced",
+  "grid_file": "speed_benchmark/literature_models/grid_settings.py",
+  "generated_at_utc": "2026-12-06T23:05:01.959127+00:00",
+  "unique_energy_count": 1000,
+  "classification_labels": [
+    "inside",
+    "outside",
+    "unresolved"
+  ],
+  "comparison_totals": {
+    "cpu_rootgap_vs_ronkin": 0,
+    "gpu_rootgap_vs_ronkin": 0,
+    "rootgap_cpu_vs_gpu": 0,
+    "ronkin_cpu_vs_gpu": 0
+  },
+  "unresolved_totals_by_solver": {
+    "cpu_rootgap": 0,
+    "gpu_rootgap": 0,
+    "cpu_ronkin": 0,
+    "gpu_ronkin": 0
+  },
+  "models": [
+    {
+      "model_id": "D2-01",
+      "dimension": "2d",
+      "energy_count": 100,
+      "inside_counts": {
+        "cpu_rootgap": 36,
+        "cpu_ronkin": 36,
+        "gpu_rootgap": 36,
+        "gpu_ronkin": 36
+      },
+      "pairwise_comparisons": {
+        "cpu_rootgap_vs_ronkin": {
+          "label_difference_count": 0,
+          "resolved_disagreement_count": 0,
+          "points": [],
+          "points_involving_unresolved": 0
+        },
+        "gpu_rootgap_vs_ronkin": {
+          "label_difference_count": 0,
+          "resolved_disagreement_count": 0,
+          "points": [],
+          "points_involving_unresolved": 0
+        },
+        "rootgap_cpu_vs_gpu": {
+          "label_difference_count": 0,
+          "resolved_disagreement_count": 0,
+          "points": [],
+          "points_involving_unresolved": 0
+        },
+        "ronkin_cpu_vs_gpu": {
+          "label_difference_count": 0,
+          "resolved_disagreement_count": 0,
+          "points": [],
+          "points_involving_unresolved": 0
+        }
+      },
+      "unresolved_count": 0,
+      "unresolved_points": [],
+      "points_with_any_label_difference": []
+    },
+    {
+      "model_id": "D2-02",
+      "dimension": "2d",
+      "energy_count": 100,
+      "inside_counts": {
+        "cpu_rootgap": 36,
+        "cpu_ronkin": 36,
+        "gpu_rootgap": 36,
+        "gpu_ronkin": 36
+      },
+      "pairwise_comparisons": {
+        "cpu_rootgap_vs_ronkin": {
+          "label_difference_count": 0,
+          "resolved_disagreement_count": 0,
+          "points": [],
+          "points_involving_unresolved": 0
+        },
+        "gpu_rootgap_vs_ronkin": {
+          "label_difference_count": 0,
+          "resolved_disagreement_count": 0,
+          "points": [],
+          "points_involving_unresolved": 0
+        },
+        "rootgap_cpu_vs_gpu": {
+          "label_difference_count": 0,
+          "resolved_disagreement_count": 0,
+          "points": [],
+          "points_involving_unresolved": 0
+        },
+        "ronkin_cpu_vs_gpu": {
+          "label_difference_count": 0,
+          "resolved_disagreement_count": 0,
+          "points": [],
+          "points_involving_unresolved": 0
+        }
+      },
+      "unresolved_count": 0,
+      "unresolved_points": [],
+      "points_with_any_label_difference": []
+    },
+    {
+      "model_id": "D2-03",
+      "dimension": "2d",
+      "energy_count": 100,
+      "inside_counts": {
+        "cpu_rootgap": 48,
+        "cpu_ronkin": 48,
+        "gpu_rootgap": 48,
+        "gpu_ronkin": 48
+      },
+      "pairwise_comparisons": {
+        "cpu_rootgap_vs_ronkin": {
+          "label_difference_count": 0,
+          "resolved_disagreement_count": 0,
+          "points": [],
+          "points_involving_unresolved": 0
+        },
+        "gpu_rootgap_vs_ronkin": {
+          "label_difference_count": 0,
+          "resolved_disagreement_count": 0,
+          "points": [],
+          "points_involving_unresolved": 0
+        },
+        "rootgap_cpu_vs_gpu": {
+          "label_difference_count": 0,
+          "resolved_disagreement_count": 0,
+          "points": [],
+          "points_involving_unresolved": 0
+        },
+        "ronkin_cpu_vs_gpu": {
+          "label_difference_count": 0,
+          "resolved_disagreement_count": 0,
+          "points": [],
+          "points_involving_unresolved": 0
+        }
+      },
+      "unresolved_count": 0,
+      "unresolved_points": [],
+      "points_with_any_label_difference": []
+    },
+    {
+      "model_id": "D2-04",
+      "dimension": "2d",
+      "energy_count": 100,
+      "inside_counts": {
+        "cpu_rootgap": 64,
+        "cpu_ronkin": 64,
+        "gpu_rootgap": 64,
+        "gpu_ronkin": 64
+      },
+      "pairwise_comparisons": {
+        "cpu_rootgap_vs_ronkin": {
+          "label_difference_count": 0,
+          "resolved_disagreement_count": 0,
+          "points": [],
+          "points_involving_unresolved": 0
+        },
+        "gpu_rootgap_vs_ronkin": {
+          "label_difference_count": 0,
+          "resolved_disagreement_count": 0,
+          "points": [],
+          "points_involving_unresolved": 0
+        },
+        "rootgap_cpu_vs_gpu": {
+          "label_difference_count": 0,
+          "resolved_disagreement_count": 0,
+          "points": [],
+          "points_involving_unresolved": 0
+        },
+        "ronkin_cpu_vs_gpu": {
+          "label_difference_count": 0,
+          "resolved_disagreement_count": 0,
+          "points": [],
+          "points_involving_unresolved": 0
+        }
+      },
+      "unresolved_count": 0,
+      "unresolved_points": [],
+      "points_with_any_label_difference": []
+    },
+    {
+      "model_id": "D2-05",
+      "dimension": "2d",
+      "energy_count": 100,
+      "inside_counts": {
+        "cpu_rootgap": 100,
+        "cpu_ronkin": 100,
+        "gpu_rootgap": 100,
+        "gpu_ronkin": 100
+      },
+      "pairwise_comparisons": {
+        "cpu_rootgap_vs_ronkin": {
+          "label_difference_count": 0,
+          "resolved_disagreement_count": 0,
+          "points": [],
+          "points_involving_unresolved": 0
+        },
+        "gpu_rootgap_vs_ronkin": {
+          "label_difference_count": 0,
+          "resolved_disagreement_count": 0,
+          "points": [],
+          "points_involving_unresolved": 0
+        },
+        "rootgap_cpu_vs_gpu": {
+          "label_difference_count": 0,
+          "resolved_disagreement_count": 0,
+          "points": [],
+          "points_involving_unresolved": 0
+        },
+        "ronkin_cpu_vs_gpu": {
+          "label_difference_count": 0,
+          "resolved_disagreement_count": 0,
+          "points": [],
+          "points_involving_unresolved": 0
+        }
+      },
+      "unresolved_count": 0,
+      "unresolved_points": [],
+      "points_with_any_label_difference": []
+    },
+    {
+      "model_id": "D3-01",
+      "dimension": "3d",
+      "energy_count": 100,
+      "inside_counts": {
+        "cpu_rootgap": 40,
+        "cpu_ronkin": 40,
+        "gpu_rootgap": 40,
+        "gpu_ronkin": 40
+      },
+      "pairwise_comparisons": {
+        "cpu_rootgap_vs_ronkin": {
+          "label_difference_count": 0,
+          "resolved_disagreement_count": 0,
+          "points": [],
+          "points_involving_unresolved": 0
+        },
+        "gpu_rootgap_vs_ronkin": {
+          "label_difference_count": 0,
+          "resolved_disagreement_count": 0,
+          "points": [],
+          "points_involving_unresolved": 0
+        },
+        "rootgap_cpu_vs_gpu": {
+          "label_difference_count": 0,
+          "resolved_disagreement_count": 0,
+          "points": [],
+          "points_involving_unresolved": 0
+        },
+        "ronkin_cpu_vs_gpu": {
+          "label_difference_count": 0,
+          "resolved_disagreement_count": 0,
+          "points": [],
+          "points_involving_unresolved": 0
+        }
+      },
+      "unresolved_count": 0,
+      "unresolved_points": [],
+      "points_with_any_label_difference": []
+    },
+    {
+      "model_id": "D3-02",
+      "dimension": "3d",
+      "energy_count": 100,
+      "inside_counts": {
+        "cpu_rootgap": 30,
+        "cpu_ronkin": 30,
+        "gpu_rootgap": 30,
+        "gpu_ronkin": 30
+      },
+      "pairwise_comparisons": {
+        "cpu_rootgap_vs_ronkin": {
+          "label_difference_count": 0,
+          "resolved_disagreement_count": 0,
+          "points": [],
+          "points_involving_unresolved": 0
+        },
+        "gpu_rootgap_vs_ronkin": {
+          "label_difference_count": 0,
+          "resolved_disagreement_count": 0,
+          "points": [],
+          "points_involving_unresolved": 0
+        },
+        "rootgap_cpu_vs_gpu": {
+          "label_difference_count": 0,
+          "resolved_disagreement_count": 0,
+          "points": [],
+          "points_involving_unresolved": 0
+        },
+        "ronkin_cpu_vs_gpu": {
+          "label_difference_count": 0,
+          "resolved_disagreement_count": 0,
+          "points": [],
+          "points_involving_unresolved": 0
+        }
+      },
+      "unresolved_count": 0,
+      "unresolved_points": [],
+      "points_with_any_label_difference": []
+    },
+    {
+      "model_id": "D3-03",
+      "dimension": "3d",
+      "energy_count": 100,
+      "inside_counts": {
+        "cpu_rootgap": 50,
+        "cpu_ronkin": 50,
+        "gpu_rootgap": 50,
+        "gpu_ronkin": 50
+      },
+      "pairwise_comparisons": {
+        "cpu_rootgap_vs_ronkin": {
+          "label_difference_count": 0,
+          "resolved_disagreement_count": 0,
+          "points": [],
+          "points_involving_unresolved": 0
+        },
+        "gpu_rootgap_vs_ronkin": {
+          "label_difference_count": 0,
+          "resolved_disagreement_count": 0,
+          "points": [],
+          "points_involving_unresolved": 0
+        },
+        "rootgap_cpu_vs_gpu": {
+          "label_difference_count": 0,
+          "resolved_disagreement_count": 0,
+          "points": [],
+          "points_involving_unresolved": 0
+        },
+        "ronkin_cpu_vs_gpu": {
+          "label_difference_count": 0,
+          "resolved_disagreement_count": 0,
+          "points": [],
+          "points_involving_unresolved": 0
+        }
+      },
+      "unresolved_count": 0,
+      "unresolved_points": [],
+      "points_with_any_label_difference": []
+    },
+    {
+      "model_id": "D3-04",
+      "dimension": "3d",
+      "energy_count": 100,
+      "inside_counts": {
+        "cpu_rootgap": 47,
+        "cpu_ronkin": 47,
+        "gpu_rootgap": 47,
+        "gpu_ronkin": 47
+      },
+      "pairwise_comparisons": {
+        "cpu_rootgap_vs_ronkin": {
+          "label_difference_count": 0,
+          "resolved_disagreement_count": 0,
+          "points": [],
+          "points_involving_unresolved": 0
+        },
+        "gpu_rootgap_vs_ronkin": {
+          "label_difference_count": 0,
+          "resolved_disagreement_count": 0,
+          "points": [],
+          "points_involving_unresolved": 0
+        },
+        "rootgap_cpu_vs_gpu": {
+          "label_difference_count": 0,
+          "resolved_disagreement_count": 0,
+          "points": [],
+          "points_involving_unresolved": 0
+        },
+        "ronkin_cpu_vs_gpu": {
+          "label_difference_count": 0,
+          "resolved_disagreement_count": 0,
+          "points": [],
+          "points_involving_unresolved": 0
+        }
+      },
+      "unresolved_count": 0,
+      "unresolved_points": [],
+      "points_with_any_label_difference": []
+    },
+    {
+      "model_id": "D3-05",
+      "dimension": "3d",
+      "energy_count": 100,
+      "inside_counts": {
+        "cpu_rootgap": 40,
+        "cpu_ronkin": 40,
+        "gpu_rootgap": 40,
+        "gpu_ronkin": 40
+      },
+      "pairwise_comparisons": {
+        "cpu_rootgap_vs_ronkin": {
+          "label_difference_count": 0,
+          "resolved_disagreement_count": 0,
+          "points": [],
+          "points_involving_unresolved": 0
+        },
+        "gpu_rootgap_vs_ronkin": {
+          "label_difference_count": 0,
+          "resolved_disagreement_count": 0,
+          "points": [],
+          "points_involving_unresolved": 0
+        },
+        "rootgap_cpu_vs_gpu": {
+          "label_difference_count": 0,
+          "resolved_disagreement_count": 0,
+          "points": [],
+          "points_involving_unresolved": 0
+        },
+        "ronkin_cpu_vs_gpu": {
+          "label_difference_count": 0,
+          "resolved_disagreement_count": 0,
+          "points": [],
+          "points_involving_unresolved": 0
+        }
+      },
+      "unresolved_count": 0,
+      "unresolved_points": [],
+      "points_with_any_label_difference": []
+    }
+  ]
+}

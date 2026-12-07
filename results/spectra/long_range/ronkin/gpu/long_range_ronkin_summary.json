@@ -1,0 +1,111 @@
+{
+  "model": "long_range",
+  "terms": {
+    "(1, 0)": [
+      1.2,
+      0.0
+    ],
+    "(-1, 0)": [
+      0.8,
+      0.0
+    ],
+    "(0, 1)": [
+      1.2,
+      0.0
+    ],
+    "(0, -1)": [
+      0.8,
+      0.0
+    ],
+    "(1, 1)": [
+      0.5,
+      0.0
+    ],
+    "(1, -1)": [
+      0.5,
+      0.0
+    ],
+    "(-1, 1)": [
+      0.5,
+      0.0
+    ],
+    "(-1, -1)": [
+      0.5,
+      0.0
+    ],
+    "(2, 0)": [
+      0.18,
+      0.0
+    ],
+    "(-2, 0)": [
+      0.09,
+      0.0
+    ],
+    "(2, 1)": [
+      0.0,
+      0.045
+    ],
+    "(-2, -1)": [
+      0.025,
+      0.0
+    ]
+  },
+  "device": "cuda:0",
+  "method": "direct Ronkin integral; exact integration over kx via Jensen\u2019s formula and polynomial roots, fixed uniform ky trapezoid quadrature, fixed global mu search and minimization",
+  "energy_grid": {
+    "real": [
+      -2.8,
+      6.8,
+      0.05
+    ],
+    "imag": [
+      -0.85,
+      0.85,
+      0.005
+    ],
+    "count": 65813,
+    "uniform": true
+  },
+  "ronkin": {
+    "x_phase_integral": "Jensen formula, exact conditional kx integral",
+    "global_mu_grid_side": 33,
+    "global_mu_grid_uniform": true,
+    "global_search_phase_side": 64,
+    "optimization_phase_side": 128,
+    "certification_phase_side": 4096,
+    "phase_shifts": [
+      0.3,
+      0.7
+    ],
+    "mu_window": [
+      -0.75,
+      0.75
+    ],
+    "fixed_gradient_iterations": 48,
+    "gradient_step_schedule": {
+      "0.15": 16,
+      "0.075": 16,
+      "0.0375": 16
+    },
+    "finite_difference_step": 0.01,
+    "flatness_stencil_steps": [
+      0.000732421875,
+      0.00146484375
+    ],
+    "flatness_tolerance": 1e-10,
+    "energy_batch_size": 44,
+    "adaptive_refinement": false,
+    "stochastic": false,
+    "energy_specific_rules": false,
+    "uses_root_gap": false
+  },
+  "inside_count": 10846,
+  "outside_flat_count": 54967,
+  "warmup_seconds": 9.89531439403072,
+  "scan_seconds_excluding_warmup": 560.3978435993195,
+  "total_seconds_including_warmup": 570.2931579933502,
+  "started_utc": "2026-12-05T16:16:44.829109+00:00",
+  "finished_utc": "2026-12-05T16:26:15.133792+00:00",
+  "source_sha256": "868f0b8c1ce8b07de29f9b19736bb2309fa1f8f0d7dd1b536e9d8ad18d07fd64",
+  "classification_note": "inside is a point Ronkin minimum; outside is a certified flat two-scale minimum detected among the same fixed candidate set."
+}

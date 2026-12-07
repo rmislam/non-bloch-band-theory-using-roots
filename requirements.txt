@@ -1,0 +1,8 @@
+# Tested pins for the JAX CPU/GPU solvers and PNG plotting utilities.
+numpy==2.4.3
+scipy==1.17.1
+jax[cuda13]==0.10.2
+matplotlib==3.11.2
+Pillow==13.0.0
+ml_dtypes==0.6.0
+opt_einsum==3.4.0
