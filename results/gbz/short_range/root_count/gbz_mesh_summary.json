@@ -1,0 +1,14 @@
+{
+  "model": "short_range",
+  "accepted_energies": 10269,
+  "phase_vertices": 59781,
+  "triangles": 115061,
+  "max_midpoint_characteristic_error": 0.009992426372206934,
+  "rejected_triangle_counts": {
+    "energy_gap": 205,
+    "midpoint_residual": 204,
+    "phase_seam": 1614,
+    "radius_jump": 4
+  },
+  "mesh_file": "gbz_mesh.npz"
+}

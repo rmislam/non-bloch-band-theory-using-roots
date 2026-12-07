@@ -101,13 +101,13 @@ def plot_scaling(model_name: str, output: Path, sizes: np.ndarray,
     fig.subplots_adjust(left=0.15, right=0.97, top=0.89, bottom=0.14)
     inverse_sizes = 1.0 / sizes
     y = np.asarray([record["delta_coverage"] for record in records])
-    ax.loglog(inverse_sizes, y, "o", color="#d62728", ms=5)
+    ax.semilogx(inverse_sizes, y, "o", color="#d62728", ms=5)
     fit = fits["delta_coverage"]
     x_limits = (0.008, 0.12)
     if fit["alpha"] is not None:
         x_fit = np.geomspace(*x_limits, 200)
-        ax.loglog(x_fit, fit["prefactor"] * x_fit ** fit["alpha"], "--",
-                  color="black")
+        ax.semilogx(x_fit, fit["prefactor"] * x_fit ** fit["alpha"], "--",
+                    color="black")
     ax.set_xlabel(r"$1/L$", fontsize=16)
     ax.set_ylabel(r"$\Delta_{\rm coverage}$", fontsize=16)
     ax.set_xlim(*x_limits)
@@ -115,9 +115,9 @@ def plot_scaling(model_name: str, output: Path, sizes: np.ndarray,
     ax.set_xticklabels(["0.01", "0.03", "0.10"])
     ax.xaxis.set_minor_formatter(NullFormatter())
     ax.tick_params(axis="x", which="minor", labelbottom=False)
-    ax.set_yticks([0.1, 0.15, 0.2, 0.3])
-    ax.set_yticklabels(["0.10", "0.15", "0.20", "0.30"])
-    ax.yaxis.set_minor_formatter(NullFormatter())
+    ax.set_ylim(0.1, 0.5)
+    ax.set_yticks([0.1, 0.2, 0.3, 0.4, 0.5])
+    ax.set_yticklabels(["0.10", "0.20", "0.30", "0.40", "0.50"])
     ax.tick_params(axis="both", which="major", labelsize=13)
     ax.tick_params(axis="y", which="minor", labelleft=False)
     ax.grid(False)

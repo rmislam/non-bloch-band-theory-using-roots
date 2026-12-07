@@ -36,6 +36,7 @@ def plot_surface(output, phase, mu, stem="figure8a", coordinate="x", height_limi
     import matplotlib.pyplot as plt
     from matplotlib.colors import LinearSegmentedColormap, Normalize
     from matplotlib.ticker import MaxNLocator, StrMethodFormatter
+    from matplotlib.transforms import Bbox
     from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 
     finite=mu[np.isfinite(mu)]
@@ -88,11 +89,19 @@ def plot_surface(output, phase, mu, stem="figure8a", coordinate="x", height_limi
     triangles, colors = triangles[valid], colors[valid]
     contour_levels = (np.linspace(np.nanmin(mu), np.nanmax(mu), contour_count + 2)[1:-1]
                       if contour_lines else [])
-    with plt.rc_context({"font.family": "STIXGeneral", "mathtext.fontset": "stix",
-                         "font.size": 16, "axes.labelsize": 18,
-                         "xtick.labelsize": 12, "ytick.labelsize": 12}):
+    z_locator = MaxNLocator(nbins=4)
+    z_candidates = z_locator.tick_values(lower, upper)
+    z_candidates = z_candidates[(z_candidates >= lower-1e-12)
+                                & (z_candidates <= upper+1e-12)]
+    # Keep the vertical ticks sparse: the lowest tick can collide in projection
+    # with the 2π phase-axis label.
+    z_ticks = np.linspace(z_candidates[0], z_candidates[-1], 3)[1:]
+    with plt.rc_context({"font.family": "sans-serif", "mathtext.fontset": "dejavusans",
+                         "font.size": 13, "axes.labelsize": 16,
+                         "xtick.labelsize": 13, "ytick.labelsize": 13}):
         fig = plt.figure(figsize=(6.2, 4.7))
         ax = fig.add_subplot(projection="3d")
+        ax.set_position([0.02, 0.02, 0.96, 0.96])
         artist = Poly3DCollection(
             triangles, facecolors=colors.mean(axis=1), edgecolors="none",
             linewidths=0, antialiased=True, zsort="average")
@@ -119,13 +128,11 @@ def plot_surface(output, phase, mu, stem="figure8a", coordinate="x", height_limi
                ylim=(-phase_view_margin, 2*np.pi+phase_view_margin), zlim=(lower, upper),
                xlabel=r"$k_x$", ylabel=r"$k_y$", zlabel=rf"$\mu_{coordinate}$",
                xticks=[0, np.pi, 2*np.pi], yticks=[0, np.pi, 2*np.pi],
-               zticks=MaxNLocator(nbins=4).tick_values(lower,upper)[
-                   (MaxNLocator(nbins=4).tick_values(lower,upper)>=lower-1e-12)
-                   &(MaxNLocator(nbins=4).tick_values(lower,upper)<=upper+1e-12)])
+               zticks=z_ticks)
         ax.set_xticklabels(["0", r"$\pi$", r"$2\pi$"])
         ax.set_yticklabels(["0", r"$\pi$", r"$2\pi$"])
-        ax.tick_params(axis="both", labelsize=12, pad=3)
-        ax.tick_params(axis="z", labelsize=12, pad=3)
+        ax.tick_params(axis="both", labelsize=13, pad=3)
+        ax.tick_params(axis="z", labelsize=13, pad=3)
         ax.xaxis.labelpad=10
         ax.yaxis.labelpad=10
         ax.zaxis.labelpad=12
@@ -136,7 +143,6 @@ def plot_surface(output, phase, mu, stem="figure8a", coordinate="x", height_limi
         ax.grid(False)
         for axis in (ax.xaxis, ax.yaxis, ax.zaxis):
             axis.pane.set_visible(False)
-        fig.tight_layout()
         fig.canvas.draw()
         labels = [(ax.xaxis.label, r"$k_x$"), (ax.yaxis.label, r"$k_y$"),
                   (ax.zaxis.label, rf"$\mu_{coordinate}$")]
@@ -146,14 +152,24 @@ def plot_surface(output, phase, mu, stem="figure8a", coordinate="x", height_limi
                 ((bbox.x0+bbox.x1)/2, (bbox.y0+bbox.y1)/2))
             artist_label.set_visible(False)
             fig.text(cx, cy, label_text, ha="center", va="center",
-                     rotation=0, fontsize=18, family="STIXGeneral")
+                     rotation=0, fontsize=16, family="sans-serif")
+        # Trim excess whitespace above the 3D projection while retaining a
+        # small safety margin around the surface. Tight-bbox extents include
+        # the axis tick labels and the manually positioned axis labels.
+        fig.canvas.draw()
+        tight_bbox = fig.get_tightbbox(fig.canvas.get_renderer())
+        save_bbox = Bbox.from_extents(
+            tight_bbox.x0 - 0.04, tight_bbox.y0 - 0.05,
+            tight_bbox.x1 + 0.04, tight_bbox.y1 - 0.15)
         # Keep text and axes vector in PDF; the densely tessellated surface is
         # rasterized by its Poly3DCollection setting, matching the PNG style.
-        fig.savefig(output / f"{stem}.pdf", dpi=600)
+        fig.savefig(output / f"{stem}.pdf", dpi=600,
+                    bbox_inches=save_bbox, pad_inches=0)
         from io import BytesIO
         from PIL import Image
         buffer = BytesIO()
-        fig.savefig(buffer, format="png", dpi=1200)
+        fig.savefig(buffer, format="png", dpi=1200,
+                    bbox_inches=save_bbox, pad_inches=0)
         buffer.seek(0)
         with Image.open(buffer) as high_res:
             target_size = (high_res.width // 2, high_res.height // 2)
@@ -374,14 +390,6 @@ def main():
             flat[mask] = chosen[mask, axis]
             grids[axis] = flat.reshape(x.shape)
 
-    tag = ('v3_opaque' if args.interpolation == 'linear' else 'v4_limited_cubic')
-    if args.branch_mesh:
-        tag = 'v5_branch_mesh'
-    if args.boundary_outline:
-        tag = 'v6_boundary_outline'
-    tag = 'v17_small_ticks_soft_lighting_aa_surface'
-    if args.projection == 'ortho':
-        tag += '_ortho'
     if args.data_dir is None:
         plot_output = gbz_dir(model).parents[1]
     else:
@@ -412,7 +420,7 @@ def main():
                      opacity=1.0, contour_lines=True, contour_count=11,
                      contour_width=1.2, projection=args.projection,
                      boundary_outline=True)
-    np.savez_compressed(data / f'display_grids_corner_patch_{tag}.npz',
+    np.savez_compressed(data / 'display_grids.npz',
                         phase=phase, mu_x=grids[0], mu_y=grids[1],
                         nearest_vertex_distance=nearest,
                         corner_support_mask=corner_patch)
@@ -469,8 +477,9 @@ def main():
     result['surface_lighting_normal_sigma_grid_cells'] = 2.8
     result['surface_lighting_ambient'] = 0.82
     result['surface_lighting_directional_gain'] = 0.06
-    result['tick_label_fontsize_points'] = 12
-    (data / 'periodic_corner_interpolation_summary_v17.json').write_text(
+    result['tick_label_fontsize_points'] = 13
+    result['vertical_axis_tick_count'] = 2
+    (data / 'render_summary.json').write_text(
         json.dumps(result, indent=2) + '\n')
     print(json.dumps(result, indent=2), flush=True)
 

@@ -61,14 +61,18 @@ ax.contourf(x, y, field, levels=[0, np.inf], colors=["#6F9FCB"], antialiased=Tru
 ax.set_xlim(-3, 7)
 ax.set_ylim(-.5, .5)
 ax.set_box_aspect(1)
-ax.set_xlabel(r"$\mathrm{Re}\,E$")
-ax.set_ylabel(r"$\mathrm{Im}\,E$")
+ax.set_xlabel(r"$\mathrm{Re}\,E$", fontsize=16)
+ax.set_ylabel(r"$\mathrm{Im}\,E$", fontsize=16)
 ax.set_xticks([-2, 0, 2, 4, 6])
 ax.set_yticks([-.4, -.2, 0, .2, .4])
 ax.xaxis.set_minor_locator(MultipleLocator(1))
 ax.yaxis.set_minor_locator(MultipleLocator(.1))
-ax.tick_params(which="both", direction="in", top=True, right=True)
-fig.subplots_adjust(left=.17, right=.97, bottom=.15, top=.97)
+ax.tick_params(which="both", direction="in", top=True, right=True, labelsize=13)
+fig.subplots_adjust(left=.17, right=.97, bottom=.15, top=.89)
+if args.model is not None:
+    titles = {"short_range": "2D short-range model",
+              "long_range": "2D long-range model"}
+    fig.suptitle(titles[args.model], x=.57, y=.97, fontsize=19)
 output_stem.parent.mkdir(parents=True, exist_ok=True)
 fig.savefig(output_stem.with_suffix(".png"), dpi=600)
 fig.savefig(output_stem.with_suffix(".pdf"))

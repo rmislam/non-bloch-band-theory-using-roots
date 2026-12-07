@@ -1,0 +1,73 @@
+{
+  "model": "long_range",
+  "source": "accepted branch-mesh vertices in gbz_mesh.npz",
+  "interpolation": "linear scattered interpolation",
+  "branch_mesh_values_used": 0,
+  "branch_mesh_vs_scattered_abs_adjustment": [],
+  "local_cubic_clip_counts": [],
+  "surface_opacity": 1.0,
+  "contour_lines": true,
+  "contour_levels": 11,
+  "contour_linewidth_points": 1.2,
+  "periodic_edge_bleed": false,
+  "phase_view_margin_radians": 0.00699686559819553,
+  "z_axis_position": "original camera-selected edge",
+  "axes_artist_clipping": false,
+  "projection": "persp",
+  "boundary_outline": true,
+  "periodic_copies": true,
+  "extrapolation": false,
+  "height_smoothing": false,
+  "grid_size": 450,
+  "support_radius_radians": 0.425,
+  "expanded_corner_radius_radians": 0.65,
+  "source_vertices": 61142,
+  "finite_display_pixels": [
+    202500,
+    202500
+  ],
+  "pixels_using_expanded_corner_support": 0,
+  "corner_nearest_vertex_distances_radians": [
+    0.38026326001623467,
+    0.38026326001623467,
+    0.38026326001623456,
+    0.38026326001623456
+  ],
+  "interpolated_corner_heights": [
+    [
+      -0.10210040099990272,
+      -0.10210040099990272,
+      -0.10210040099990272,
+      -0.10210040099990272
+    ],
+    [
+      -0.09539809425078453,
+      -0.09539809425078452,
+      -0.09539809425078452,
+      -0.09539809425078453
+    ]
+  ],
+  "periodic_edge_max_abs_mismatch": [
+    {
+      "kx": 1.249000902703301e-16,
+      "ky": 5.551115123125783e-17
+    },
+    {
+      "kx": 5.551115123125783e-17,
+      "ky": 5.551115123125783e-17
+    }
+  ],
+  "output_directory": "/home/russ/dev/non-hermitian-band-theory/combined_obc_gbz_handoff_20261127/amoebic-spectra-and-gbz-via-roots-final/results/gbz",
+  "note": "Interpolation-only display copy. Ordinary interpolation support is retained except within the periodic corner patch, where the declared expanded support fills the corners. Values outside the accepted mesh convex hull or distance limits remain blank.",
+  "seconds": 18.50798501027748,
+  "boundary_outline_linewidth_points": 0.7,
+  "boundary_outline_clip_on": false,
+  "axis_labels_upright": true,
+  "surface_render_supersampling_factor": 2,
+  "surface_height_filtering": false,
+  "surface_lighting_normal_sigma_grid_cells": 2.8,
+  "surface_lighting_ambient": 0.82,
+  "surface_lighting_directional_gain": 0.06,
+  "tick_label_fontsize_points": 13,
+  "vertical_axis_tick_count": 2
+}

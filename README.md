@@ -210,8 +210,8 @@ results/
     <model>_<method>_summary.json
     spectrum.png and spectrum.pdf
   spectra/exactly_solvable_3D/rootgap/gpu/
-    results.npz
-    summary.json
+    exactly_solvable_3D_rootgap_spectrum.npz
+    exactly_solvable_3D_rootgap_summary.json
     analytical_bulk_N26.npz
     comparison_summary.json
     spectrum_comparison.png and spectrum_comparison.pdf

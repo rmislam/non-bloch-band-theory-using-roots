@@ -74,7 +74,8 @@ def main() -> None:
                               "energies_per_second": done / elapsed}), flush=True)
     scan_seconds = time.perf_counter() - started
 
-    np.savez_compressed(args.output / "results.npz", energy=energies, real=real, imag=imag,
+    np.savez_compressed(args.output / "exactly_solvable_3D_rootgap_spectrum.npz",
+                        energy=energies, real=real, imag=imag,
                         solver_energy=solver_energies, score=scores, valid=valid, status=status)
     counts = {label: int(np.count_nonzero(status == label)) for label in np.unique(status)}
     summary_record = {
@@ -101,7 +102,8 @@ def main() -> None:
         "status_counts": counts,
         "pilot": bool(args.pilot),
     }
-    (args.output / "summary.json").write_text(json.dumps(summary_record, indent=2) + "\n")
+    (args.output / "exactly_solvable_3D_rootgap_summary.json").write_text(
+        json.dumps(summary_record, indent=2) + "\n")
     print(json.dumps(summary_record, indent=2), flush=True)
 
 
