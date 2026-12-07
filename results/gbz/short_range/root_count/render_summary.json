@@ -59,7 +59,7 @@
   ],
   "output_directory": "/home/russ/dev/non-hermitian-band-theory/combined_obc_gbz_handoff_20261127/amoebic-spectra-and-gbz-via-roots-final/results/gbz",
   "note": "Interpolation-only display copy. Ordinary interpolation support is retained except within the periodic corner patch, where the declared expanded support fills the corners. Values outside the accepted mesh convex hull or distance limits remain blank.",
-  "seconds": 18.56636103382334,
+  "seconds": 18.606192247010767,
   "boundary_outline_linewidth_points": 0.7,
   "boundary_outline_clip_on": false,
   "axis_labels_upright": true,
@@ -68,6 +68,7 @@
   "surface_lighting_normal_sigma_grid_cells": 2.8,
   "surface_lighting_ambient": 0.82,
   "surface_lighting_directional_gain": 0.06,
-  "tick_label_fontsize_points": 13,
+  "tick_label_fontsize_points": 20,
+  "axis_label_fontsize_points": 24,
   "vertical_axis_tick_count": 2
 }

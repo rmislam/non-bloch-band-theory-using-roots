@@ -121,8 +121,8 @@ def plot_scaling(model_name: str, output: Path, sizes: np.ndarray,
     ax.tick_params(axis="both", which="major", labelsize=13)
     ax.tick_params(axis="y", which="minor", labelleft=False)
     ax.grid(False)
-    titles = {"short_range": "Short-range 2D model",
-              "long_range": "Long-range 2D model"}
+    titles = {"short_range": "2D short-range model",
+              "long_range": "2D long-range model"}
     fig.suptitle(titles.get(model_name, model_name.replace("_", " ")),
                  x=0.56, y=0.97, fontsize=19)
     fig.savefig(output / "finite_size_scaling.png", dpi=220)

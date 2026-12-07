@@ -97,8 +97,8 @@ def plot_surface(output, phase, mu, stem="figure8a", coordinate="x", height_limi
     # with the 2π phase-axis label.
     z_ticks = np.linspace(z_candidates[0], z_candidates[-1], 3)[1:]
     with plt.rc_context({"font.family": "sans-serif", "mathtext.fontset": "dejavusans",
-                         "font.size": 13, "axes.labelsize": 16,
-                         "xtick.labelsize": 13, "ytick.labelsize": 13}):
+                         "font.size": 20, "axes.labelsize": 24,
+                         "xtick.labelsize": 20, "ytick.labelsize": 20}):
         fig = plt.figure(figsize=(6.2, 4.7))
         ax = fig.add_subplot(projection="3d")
         ax.set_position([0.02, 0.02, 0.96, 0.96])
@@ -131,8 +131,8 @@ def plot_surface(output, phase, mu, stem="figure8a", coordinate="x", height_limi
                zticks=z_ticks)
         ax.set_xticklabels(["0", r"$\pi$", r"$2\pi$"])
         ax.set_yticklabels(["0", r"$\pi$", r"$2\pi$"])
-        ax.tick_params(axis="both", labelsize=13, pad=3)
-        ax.tick_params(axis="z", labelsize=13, pad=3)
+        ax.tick_params(axis="both", labelsize=20, pad=3)
+        ax.tick_params(axis="z", labelsize=20, pad=3)
         ax.xaxis.labelpad=10
         ax.yaxis.labelpad=10
         ax.zaxis.labelpad=12
@@ -150,9 +150,13 @@ def plot_surface(output, phase, mu, stem="figure8a", coordinate="x", height_limi
             bbox = artist_label.get_window_extent(fig.canvas.get_renderer())
             cx, cy = fig.transFigure.inverted().transform(
                 ((bbox.x0+bbox.x1)/2, (bbox.y0+bbox.y1)/2))
+            if artist_label is ax.zaxis.label:
+                # Larger z tick labels need extra room before the upright
+                # vertical-axis label.
+                cx += 0.055
             artist_label.set_visible(False)
             fig.text(cx, cy, label_text, ha="center", va="center",
-                     rotation=0, fontsize=16, family="sans-serif")
+                     rotation=0, fontsize=24, family="sans-serif")
         # Trim excess whitespace above the 3D projection while retaining a
         # small safety margin around the surface. Tight-bbox extents include
         # the axis tick labels and the manually positioned axis labels.
@@ -477,7 +481,8 @@ def main():
     result['surface_lighting_normal_sigma_grid_cells'] = 2.8
     result['surface_lighting_ambient'] = 0.82
     result['surface_lighting_directional_gain'] = 0.06
-    result['tick_label_fontsize_points'] = 13
+    result['tick_label_fontsize_points'] = 20
+    result['axis_label_fontsize_points'] = 24
     result['vertical_axis_tick_count'] = 2
     (data / 'render_summary.json').write_text(
         json.dumps(result, indent=2) + '\n')
