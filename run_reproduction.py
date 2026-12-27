@@ -34,6 +34,7 @@ def main() -> None:
         ):
             run_step(f"2D {model} {method} GPU spectrum",
                      script, model)
+        for method in ("rootgap", "ronkin"):
             run_step(f"2D {model} {method} GPU spectrum plot",
                      "visualization/render_obc_spectrum.py",
                      "--model", model, "--method", method, "--backend", "gpu")

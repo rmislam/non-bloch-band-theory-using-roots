@@ -6,14 +6,14 @@
   ],
   "rootgap_energy_count": 32361,
   "rootgap_status_counts": {
-    "inside": 10594,
-    "outside": 21767
+    "inside": 10298,
+    "outside": 22063
   },
   "reference_inside_count": 10152,
-  "agreement_count": 31919,
-  "disagreement_count": 442,
-  "false_inside_count": 442,
-  "false_outside_count": 0,
+  "agreement_count": 32199,
+  "disagreement_count": 162,
+  "false_inside_count": 154,
+  "false_outside_count": 8,
   "unresolved_count": 0,
   "finite_analytical_energy_count": 31250,
   "finite_analytical_size_per_direction": 26

@@ -20,6 +20,7 @@ parser.add_argument("output_stem", nargs="?", type=Path,
                     help="Output filename stem; omit with --model for spectrum.png")
 parser.add_argument("--model", choices=("short_range", "long_range"))
 parser.add_argument("--method", choices=("rootgap", "ronkin"), default="rootgap")
+parser.add_argument("--reference", type=Path, help="Optional comparison spectrum NPZ")
 parser.add_argument("--backend", choices=("cpu", "gpu"), default="gpu")
 args = parser.parse_args()
 if args.data is None:
@@ -51,13 +52,31 @@ elif "status" in data.files:
     inside = status == 1
 else:
     raise KeyError("NPZ needs either an 'inside' mask or a fixed-grid 'status' array")
-inside = inside.reshape(len(imag), len(real))
+shape = (len(imag), len(real))
+inside = inside.reshape(shape)
+reference_path = args.reference
+if reference_path is None and args.data is None and args.method == "rootgap":
+    reference_path = spectrum_data_path(args.model, "ronkin", args.backend)
+disagreement = None
+if reference_path is not None:
+    with np.load(reference_path) as reference:
+        if not (np.array_equal(real, reference["real"])
+                and np.array_equal(imag, reference["imag"])):
+            raise ValueError("Root-gap and reference energy grids must match")
+        resolved = np.ones(shape, dtype=bool)
+        if "status" in data.files:
+            resolved = data["status"].reshape(shape) != 2
+        disagreement = resolved & (inside != reference["inside"].reshape(shape))
 signed = distance_transform_edt(inside) - distance_transform_edt(~inside)
 field = zoom(gaussian_filter(signed.astype(float), .9), 3, order=3)
 x = np.linspace(real[0], real[-1], field.shape[1])
 y = np.linspace(imag[0], imag[-1], field.shape[0])
 fig, ax = plt.subplots(figsize=(5.2, 5.2))
 ax.contourf(x, y, field, levels=[0, np.inf], colors=["#6F9FCB"], antialiased=True)
+if disagreement is not None:
+    rows, cols = np.where(disagreement)
+    ax.scatter(real[cols], imag[rows], s=12, c="#C97945", linewidths=0, zorder=5)
+    print(f"{output_stem}: {len(rows)} disagreements")
 ax.set_xlim(-3, 7)
 ax.set_ylim(-.5, .5)
 ax.set_box_aspect(1)

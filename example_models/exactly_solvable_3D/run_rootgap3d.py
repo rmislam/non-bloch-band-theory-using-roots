@@ -26,8 +26,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=None,
                         help="Override the canonical 3D RootGap results directory")
+    parser.add_argument("--radius-count", type=int, default=127,
+                        help="Number of log-radius points per axis for this example")
     parser.add_argument("--pilot", action="store_true", help="Use a 9 by 7 grid for throughput measurement")
     args = parser.parse_args()
+    if args.radius_count < 2:
+        parser.error("--radius-count must be at least 2")
     if args.pilot and args.output is None:
         parser.error("pilot scans require --output so they do not replace canonical full-scan data")
     args.output = (args.output.resolve() if args.output else exact_3d_dir())
@@ -47,7 +51,7 @@ def main() -> None:
         terms[tuple(plus)] = PLUS[axis]
         terms[tuple(minus)] = MINUS[axis]
 
-    solver = RootGap3D(terms)
+    solver = RootGap3D(terms, radius_count=args.radius_count, phase_count=96)
     batch_size = min(solver.energy_batch_size, energies.size)
     warmup_started = time.perf_counter()
     solver.score_batch(solver_energies[:batch_size])

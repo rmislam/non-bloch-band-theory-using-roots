@@ -21,8 +21,8 @@
     ]
   },
   "solver_energy_transform": "E^2 - C",
-  "radius_count_per_axis": 64,
-  "phase_count_per_transverse_axis": 64,
+  "radius_count_per_axis": 127,
+  "phase_count_per_transverse_axis": 96,
   "log_radius_window": [
     -4.0,
     1.0
@@ -32,12 +32,12 @@
   "root_method": "JAX closed-form quadratic roots; Cardano/Ferrari with audited fallback for higher degrees",
   "gap_threshold": 0.0016,
   "energy_batch_size": 100,
-  "warmup_seconds": 18.44304646924138,
-  "scan_seconds": 5727.142200263217,
-  "total_seconds": 5745.5852467324585,
+  "warmup_seconds": 157.38608022697736,
+  "scan_seconds": 50551.30112661398,
+  "total_seconds": 50708.68720684096,
   "status_counts": {
-    "inside": 10594,
-    "outside": 21767
+    "inside": 10298,
+    "outside": 22063
   },
   "pilot": false
 }

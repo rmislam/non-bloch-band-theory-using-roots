@@ -1,7 +1,18 @@
 {
   "model": "short_range",
-  "boundary_conditions": "open square, L by L sites",
-  "hamiltonian": "H[r,r+(dx,dy)] += TERMS[(dx,dy)] when both sites are inside",
+  "boundary_conditions": "Open in both spatial directions",
+  "geometries": {
+    "clean_square": "Axis-aligned L by L sites",
+    "disordered_square": "Axis-aligned L by L sites with shifts on the outermost perimeter",
+    "clean_disk": "Sites within radius L/2 of ((L-1)/2, (L-1)/2)"
+  },
+  "disorder": {
+    "seed": 0,
+    "half_width": 0.5,
+    "realizations": 10,
+    "distribution": "Independent real uniform shifts",
+    "rng": "PCG64 with SeedSequence([seed, L, realization_index])"
+  },
   "reference": {
     "path": "/home/russ/dev/non-hermitian-band-theory/combined_obc_gbz_handoff_20261127/amoebic-spectra-and-gbz-via-roots-final/results/spectra/short_range/rootgap/gpu/short_range_rootgap_spectrum.npz",
     "inside_points": 10741,
@@ -61,105 +72,688 @@
       0.0
     ]
   },
-  "reference_sampling_note": "RootGap grid inside points approximate Sigma_infty; delta_coverage is the directed distance from this sampled reference cloud to the finite-size eigenvalue set, not the symmetric Hausdorff distance.",
-  "metric_note": "delta_coverage is the directed sampled distance from the RootGap reference cloud to the finite-size eigenvalue set; it is not the symmetric Hausdorff distance.",
   "sizes": [
     {
+      "geometry": "clean_square",
       "L": 10,
       "N_L": 100,
-      "delta_coverage": 0.3243832212473139,
-      "diagonalization_seconds": 0.0,
-      "spectrum_reused": true
+      "realizations": 1,
+      "delta_coverage": 0.3243832212472988,
+      "delta_coverage_std": 0.0,
+      "realization_coverage": [
+        0.3243832212472988
+      ],
+      "diagonalization_seconds": 0.003277215000707656,
+      "spectrum_reused": false,
+      "spectrum_file": "short_range_clean_square_L10_spectrum.npz"
     },
     {
+      "geometry": "disordered_square",
+      "L": 10,
+      "N_L": 100,
+      "realizations": 10,
+      "delta_coverage": 0.3236824713813041,
+      "delta_coverage_std": 0.002782519123017832,
+      "realization_coverage": [
+        0.32703836940483555,
+        0.3218984993442282,
+        0.3200975702285076,
+        0.32412274766857685,
+        0.3249700475110586,
+        0.3253876943342311,
+        0.3213207634093376,
+        0.32239849117464203,
+        0.3210587416816493,
+        0.32853178905597424
+      ],
+      "diagonalization_seconds": 0.01397708999866154,
+      "spectrum_reused": false,
+      "spectrum_file": "short_range_disordered_square_L10_spectrum.npz"
+    },
+    {
+      "geometry": "clean_disk",
+      "L": 10,
+      "N_L": 80,
+      "realizations": 1,
+      "delta_coverage": 0.387076386677494,
+      "delta_coverage_std": 0.0,
+      "realization_coverage": [
+        0.387076386677494
+      ],
+      "diagonalization_seconds": 0.0022397409920813516,
+      "spectrum_reused": false,
+      "spectrum_file": "short_range_clean_disk_L10_spectrum.npz"
+    },
+    {
+      "geometry": "clean_square",
       "L": 15,
       "N_L": 225,
-      "delta_coverage": 0.2914328724157785,
-      "diagonalization_seconds": 0.0261420258320868,
-      "spectrum_reused": false
+      "realizations": 1,
+      "delta_coverage": 0.2914328724157746,
+      "delta_coverage_std": 0.0,
+      "realization_coverage": [
+        0.2914328724157746
+      ],
+      "diagonalization_seconds": 0.015907873006653972,
+      "spectrum_reused": false,
+      "spectrum_file": "short_range_clean_square_L15_spectrum.npz"
     },
     {
+      "geometry": "disordered_square",
+      "L": 15,
+      "N_L": 225,
+      "realizations": 10,
+      "delta_coverage": 0.24409910525870543,
+      "delta_coverage_std": 0.015043457631589064,
+      "realization_coverage": [
+        0.2561676732061933,
+        0.23746190143516144,
+        0.25048918471738724,
+        0.2516696325124522,
+        0.250233775094371,
+        0.2437702189680245,
+        0.2309496988481326,
+        0.25825774606957835,
+        0.2532933942003837,
+        0.20869782753536997
+      ],
+      "diagonalization_seconds": 0.03518459599581547,
+      "spectrum_reused": false,
+      "spectrum_file": "short_range_disordered_square_L15_spectrum.npz"
+    },
+    {
+      "geometry": "clean_disk",
+      "L": 15,
+      "N_L": 177,
+      "realizations": 1,
+      "delta_coverage": 0.2344182467931864,
+      "delta_coverage_std": 0.0,
+      "realization_coverage": [
+        0.2344182467931864
+      ],
+      "diagonalization_seconds": 0.009565546992234886,
+      "spectrum_reused": false,
+      "spectrum_file": "short_range_clean_disk_L15_spectrum.npz"
+    },
+    {
+      "geometry": "clean_square",
       "L": 20,
       "N_L": 400,
-      "delta_coverage": 0.26740782642521965,
-      "diagonalization_seconds": 0.0,
-      "spectrum_reused": true
+      "realizations": 1,
+      "delta_coverage": 0.26740782642516353,
+      "delta_coverage_std": 0.0,
+      "realization_coverage": [
+        0.26740782642516353
+      ],
+      "diagonalization_seconds": 0.05943896798999049,
+      "spectrum_reused": false,
+      "spectrum_file": "short_range_clean_square_L20_spectrum.npz"
     },
     {
+      "geometry": "disordered_square",
+      "L": 20,
+      "N_L": 400,
+      "realizations": 10,
+      "delta_coverage": 0.20511405453937806,
+      "delta_coverage_std": 0.008194010522608573,
+      "realization_coverage": [
+        0.2161011773341322,
+        0.20724017891276322,
+        0.21616021340520694,
+        0.20100430668768146,
+        0.2013170078032674,
+        0.20491520193714527,
+        0.19883717064854606,
+        0.2083609535903303,
+        0.20837261468668827,
+        0.1888317203880196
+      ],
+      "diagonalization_seconds": 0.1315578459907556,
+      "spectrum_reused": false,
+      "spectrum_file": "short_range_disordered_square_L20_spectrum.npz"
+    },
+    {
+      "geometry": "clean_disk",
+      "L": 20,
+      "N_L": 316,
+      "realizations": 1,
+      "delta_coverage": 0.1888978830069429,
+      "delta_coverage_std": 0.0,
+      "realization_coverage": [
+        0.1888978830069429
+      ],
+      "diagonalization_seconds": 0.03561484400415793,
+      "spectrum_reused": false,
+      "spectrum_file": "short_range_clean_disk_L20_spectrum.npz"
+    },
+    {
+      "geometry": "clean_square",
       "L": 25,
       "N_L": 625,
-      "delta_coverage": 0.24251135345511457,
-      "diagonalization_seconds": 0.23327432479709387,
-      "spectrum_reused": false
+      "realizations": 1,
+      "delta_coverage": 0.2425113534551394,
+      "delta_coverage_std": 0.0,
+      "realization_coverage": [
+        0.2425113534551394
+      ],
+      "diagonalization_seconds": 0.20908399199834093,
+      "spectrum_reused": false,
+      "spectrum_file": "short_range_clean_square_L25_spectrum.npz"
     },
     {
+      "geometry": "disordered_square",
+      "L": 25,
+      "N_L": 625,
+      "realizations": 10,
+      "delta_coverage": 0.18029319534107174,
+      "delta_coverage_std": 0.006920357519700116,
+      "realization_coverage": [
+        0.17472871913387458,
+        0.1833111976218446,
+        0.18474082093647454,
+        0.18749127898680507,
+        0.181472669367536,
+        0.1817569154133018,
+        0.1697702721372297,
+        0.18930432273826586,
+        0.18115942189287806,
+        0.16919633518250737
+      ],
+      "diagonalization_seconds": 0.4635330870078178,
+      "spectrum_reused": false,
+      "spectrum_file": "short_range_disordered_square_L25_spectrum.npz"
+    },
+    {
+      "geometry": "clean_disk",
+      "L": 25,
+      "N_L": 489,
+      "realizations": 1,
+      "delta_coverage": 0.16815854206797695,
+      "delta_coverage_std": 0.0,
+      "realization_coverage": [
+        0.16815854206797695
+      ],
+      "diagonalization_seconds": 0.10108004500216339,
+      "spectrum_reused": false,
+      "spectrum_file": "short_range_clean_disk_L25_spectrum.npz"
+    },
+    {
+      "geometry": "clean_square",
       "L": 30,
       "N_L": 900,
-      "delta_coverage": 0.2343634156755713,
-      "diagonalization_seconds": 0.0,
-      "spectrum_reused": true
+      "realizations": 1,
+      "delta_coverage": 0.2343634156756019,
+      "delta_coverage_std": 0.0,
+      "realization_coverage": [
+        0.2343634156756019
+      ],
+      "diagonalization_seconds": 0.4407646829931764,
+      "spectrum_reused": false,
+      "spectrum_file": "short_range_clean_square_L30_spectrum.npz"
     },
     {
+      "geometry": "disordered_square",
+      "L": 30,
+      "N_L": 900,
+      "realizations": 10,
+      "delta_coverage": 0.16329261382404536,
+      "delta_coverage_std": 0.005732544236959113,
+      "realization_coverage": [
+        0.15085441779511455,
+        0.16169838383802565,
+        0.16887703427410514,
+        0.1623820027399303,
+        0.16653205964582024,
+        0.16478372912194392,
+        0.16528851350504553,
+        0.17048596789938855,
+        0.16472992136344866,
+        0.1572941080576312
+      ],
+      "diagonalization_seconds": 1.312169365992304,
+      "spectrum_reused": false,
+      "spectrum_file": "short_range_disordered_square_L30_spectrum.npz"
+    },
+    {
+      "geometry": "clean_disk",
+      "L": 30,
+      "N_L": 716,
+      "realizations": 1,
+      "delta_coverage": 0.15129046465781237,
+      "delta_coverage_std": 0.0,
+      "realization_coverage": [
+        0.15129046465781237
+      ],
+      "diagonalization_seconds": 0.2794654960016487,
+      "spectrum_reused": false,
+      "spectrum_file": "short_range_clean_disk_L30_spectrum.npz"
+    },
+    {
+      "geometry": "clean_square",
       "L": 35,
       "N_L": 1225,
-      "delta_coverage": 0.22130806535506722,
-      "diagonalization_seconds": 0.8284620284102857,
-      "spectrum_reused": false
+      "realizations": 1,
+      "delta_coverage": 0.22130806535521425,
+      "delta_coverage_std": 0.0,
+      "realization_coverage": [
+        0.22130806535521425
+      ],
+      "diagonalization_seconds": 0.830025724004372,
+      "spectrum_reused": false,
+      "spectrum_file": "short_range_clean_square_L35_spectrum.npz"
     },
     {
+      "geometry": "disordered_square",
+      "L": 35,
+      "N_L": 1225,
+      "realizations": 10,
+      "delta_coverage": 0.1500846652843444,
+      "delta_coverage_std": 0.005837310158853605,
+      "realization_coverage": [
+        0.16158157625671965,
+        0.1448863245849769,
+        0.15030749103602845,
+        0.15559022669407951,
+        0.14657729228120256,
+        0.14635496358690223,
+        0.15251431208735786,
+        0.15181186998313853,
+        0.1410295759578504,
+        0.15019302037518772
+      ],
+      "diagonalization_seconds": 5.45699962200888,
+      "spectrum_reused": false,
+      "spectrum_file": "short_range_disordered_square_L35_spectrum.npz"
+    },
+    {
+      "geometry": "clean_disk",
+      "L": 35,
+      "N_L": 973,
+      "realizations": 1,
+      "delta_coverage": 0.1302567590762704,
+      "delta_coverage_std": 0.0,
+      "realization_coverage": [
+        0.1302567590762704
+      ],
+      "diagonalization_seconds": 0.5223656010057312,
+      "spectrum_reused": false,
+      "spectrum_file": "short_range_clean_disk_L35_spectrum.npz"
+    },
+    {
+      "geometry": "clean_square",
       "L": 40,
       "N_L": 1600,
-      "delta_coverage": 0.20934258708863343,
-      "diagonalization_seconds": 0.0,
-      "spectrum_reused": true
+      "realizations": 1,
+      "delta_coverage": 0.20934258708866116,
+      "delta_coverage_std": 0.0,
+      "realization_coverage": [
+        0.20934258708866116
+      ],
+      "diagonalization_seconds": 1.6803571689961245,
+      "spectrum_reused": false,
+      "spectrum_file": "short_range_clean_square_L40_spectrum.npz"
     },
     {
+      "geometry": "disordered_square",
+      "L": 40,
+      "N_L": 1600,
+      "realizations": 10,
+      "delta_coverage": 0.14066519611729308,
+      "delta_coverage_std": 0.004768544533810563,
+      "realization_coverage": [
+        0.1408412750747388,
+        0.13707044030976737,
+        0.13150377533847743,
+        0.14033556561179056,
+        0.13831308363201958,
+        0.1434135356664843,
+        0.14079233838830063,
+        0.15014633527931592,
+        0.14164691650733988,
+        0.1425886953646965
+      ],
+      "diagonalization_seconds": 19.128545734012732,
+      "spectrum_reused": false,
+      "spectrum_file": "short_range_disordered_square_L40_spectrum.npz"
+    },
+    {
+      "geometry": "clean_disk",
+      "L": 40,
+      "N_L": 1264,
+      "realizations": 1,
+      "delta_coverage": 0.10757621675465072,
+      "delta_coverage_std": 0.0,
+      "realization_coverage": [
+        0.10757621675465072
+      ],
+      "diagonalization_seconds": 0.9408398779924028,
+      "spectrum_reused": false,
+      "spectrum_file": "short_range_clean_disk_L40_spectrum.npz"
+    },
+    {
+      "geometry": "clean_square",
       "L": 50,
       "N_L": 2500,
-      "delta_coverage": 0.18972560087645698,
-      "diagonalization_seconds": 0.0,
-      "spectrum_reused": true
+      "realizations": 1,
+      "delta_coverage": 0.18972560086826015,
+      "delta_coverage_std": 0.0,
+      "realization_coverage": [
+        0.18972560086826015
+      ],
+      "diagonalization_seconds": 8.052857733011479,
+      "spectrum_reused": false,
+      "spectrum_file": "short_range_clean_square_L50_spectrum.npz"
     },
     {
+      "geometry": "disordered_square",
+      "L": 50,
+      "N_L": 2500,
+      "realizations": 10,
+      "delta_coverage": 0.12464711149475774,
+      "delta_coverage_std": 0.003835241948236957,
+      "realization_coverage": [
+        0.12931669887867722,
+        0.12053057598814781,
+        0.1230974418772119,
+        0.1221266861594891,
+        0.12531856580415685,
+        0.12503911475538818,
+        0.12177512213249349,
+        0.13307879316708765,
+        0.12286302714321604,
+        0.12332508904170933
+      ],
+      "diagonalization_seconds": 91.39188968000235,
+      "spectrum_reused": false,
+      "spectrum_file": "short_range_disordered_square_L50_spectrum.npz"
+    },
+    {
+      "geometry": "clean_disk",
+      "L": 50,
+      "N_L": 1976,
+      "realizations": 1,
+      "delta_coverage": 0.09954823892853511,
+      "delta_coverage_std": 0.0,
+      "realization_coverage": [
+        0.09954823892853511
+      ],
+      "diagonalization_seconds": 3.709927523013903,
+      "spectrum_reused": false,
+      "spectrum_file": "short_range_clean_disk_L50_spectrum.npz"
+    },
+    {
+      "geometry": "clean_square",
       "L": 60,
       "N_L": 3600,
-      "delta_coverage": 0.17577966758494906,
-      "diagonalization_seconds": 0.0,
-      "spectrum_reused": true
+      "realizations": 1,
+      "delta_coverage": 0.17577966762325492,
+      "delta_coverage_std": 0.0,
+      "realization_coverage": [
+        0.17577966762325492
+      ],
+      "diagonalization_seconds": 28.649597466006526,
+      "spectrum_reused": false,
+      "spectrum_file": "short_range_clean_square_L60_spectrum.npz"
     },
     {
+      "geometry": "disordered_square",
+      "L": 60,
+      "N_L": 3600,
+      "realizations": 10,
+      "delta_coverage": 0.11239823251346,
+      "delta_coverage_std": 0.004365143320260779,
+      "realization_coverage": [
+        0.11630204239546535,
+        0.10599913183367293,
+        0.10901517867251805,
+        0.11134813477724939,
+        0.11481224182362082,
+        0.10652701764216704,
+        0.1135167648374789,
+        0.11989885946030494,
+        0.11458242667875355,
+        0.11198052701336896
+      ],
+      "diagonalization_seconds": 284.8462235890038,
+      "spectrum_reused": false,
+      "spectrum_file": "short_range_disordered_square_L60_spectrum.npz"
+    },
+    {
+      "geometry": "clean_disk",
+      "L": 60,
+      "N_L": 2828,
+      "realizations": 1,
+      "delta_coverage": 0.08143075319497182,
+      "delta_coverage_std": 0.0,
+      "realization_coverage": [
+        0.08143075319497182
+      ],
+      "diagonalization_seconds": 11.940063390997238,
+      "spectrum_reused": false,
+      "spectrum_file": "short_range_clean_disk_L60_spectrum.npz"
+    },
+    {
+      "geometry": "clean_square",
       "L": 70,
       "N_L": 4900,
-      "delta_coverage": 0.16165630982094492,
-      "diagonalization_seconds": 0.0,
-      "spectrum_reused": true
+      "realizations": 1,
+      "delta_coverage": 0.16165630983891333,
+      "delta_coverage_std": 0.0,
+      "realization_coverage": [
+        0.16165630983891333
+      ],
+      "diagonalization_seconds": 76.95017490600003,
+      "spectrum_reused": false,
+      "spectrum_file": "short_range_clean_square_L70_spectrum.npz"
     },
     {
+      "geometry": "disordered_square",
+      "L": 70,
+      "N_L": 4900,
+      "realizations": 10,
+      "delta_coverage": 0.10210449636815525,
+      "delta_coverage_std": 0.0016908191350865813,
+      "realization_coverage": [
+        0.10091057441901857,
+        0.10412208947684135,
+        0.10084019176035534,
+        0.10234934089332524,
+        0.10441504078669152,
+        0.10032200049678387,
+        0.10392013309865375,
+        0.10273371986417883,
+        0.10183636365013311,
+        0.09959550923557083
+      ],
+      "diagonalization_seconds": 735.2887729790091,
+      "spectrum_reused": false,
+      "spectrum_file": "short_range_disordered_square_L70_spectrum.npz"
+    },
+    {
+      "geometry": "clean_disk",
+      "L": 70,
+      "N_L": 3852,
+      "realizations": 1,
+      "delta_coverage": 0.07272129460911339,
+      "delta_coverage_std": 0.0,
+      "realization_coverage": [
+        0.07272129460911339
+      ],
+      "diagonalization_seconds": 33.159173985011876,
+      "spectrum_reused": false,
+      "spectrum_file": "short_range_clean_disk_L70_spectrum.npz"
+    },
+    {
+      "geometry": "clean_square",
       "L": 80,
       "N_L": 6400,
-      "delta_coverage": 0.1508514777978801,
-      "diagonalization_seconds": 0.0,
-      "spectrum_reused": true
+      "realizations": 1,
+      "delta_coverage": 0.1508514767790635,
+      "delta_coverage_std": 0.0,
+      "realization_coverage": [
+        0.1508514767790635
+      ],
+      "diagonalization_seconds": 183.84833078700467,
+      "spectrum_reused": false,
+      "spectrum_file": "short_range_clean_square_L80_spectrum.npz"
     },
     {
+      "geometry": "disordered_square",
+      "L": 80,
+      "N_L": 6400,
+      "realizations": 10,
+      "delta_coverage": 0.0973309104812612,
+      "delta_coverage_std": 0.0027372931841795896,
+      "realization_coverage": [
+        0.09572847227230274,
+        0.09778757932056999,
+        0.09787500482150532,
+        0.091692389975272,
+        0.09563971581521728,
+        0.0990293938010558,
+        0.10103505152747987,
+        0.09900271572161205,
+        0.09552982920454738,
+        0.09998895235304969
+      ],
+      "diagonalization_seconds": 1641.7722172030044,
+      "spectrum_reused": false,
+      "spectrum_file": "short_range_disordered_square_L80_spectrum.npz"
+    },
+    {
+      "geometry": "clean_disk",
+      "L": 80,
+      "N_L": 5024,
+      "realizations": 1,
+      "delta_coverage": 0.06648815352205982,
+      "delta_coverage_std": 0.0,
+      "realization_coverage": [
+        0.06648815352205982
+      ],
+      "diagonalization_seconds": 78.24948459699226,
+      "spectrum_reused": false,
+      "spectrum_file": "short_range_clean_disk_L80_spectrum.npz"
+    },
+    {
+      "geometry": "clean_square",
       "L": 90,
       "N_L": 8100,
-      "delta_coverage": 0.13863139063525615,
-      "diagonalization_seconds": 0.0,
-      "spectrum_reused": true
+      "realizations": 1,
+      "delta_coverage": 0.13863138744385559,
+      "delta_coverage_std": 0.0,
+      "realization_coverage": [
+        0.13863138744385559
+      ],
+      "diagonalization_seconds": 360.4684674119926,
+      "spectrum_reused": false,
+      "spectrum_file": "short_range_clean_square_L90_spectrum.npz"
     },
     {
+      "geometry": "disordered_square",
+      "L": 90,
+      "N_L": 8100,
+      "realizations": 10,
+      "delta_coverage": 0.08993067503883337,
+      "delta_coverage_std": 0.001231273179291375,
+      "realization_coverage": [
+        0.08791153521893941,
+        0.0904536081408734,
+        0.09027250651419041,
+        0.09024969773415446,
+        0.0877842130853019,
+        0.09037501993365399,
+        0.09121017916037345,
+        0.09140638211486538,
+        0.08935704370032374,
+        0.09028656478565768
+      ],
+      "diagonalization_seconds": 3308.846476013001,
+      "spectrum_reused": false,
+      "spectrum_file": "short_range_disordered_square_L90_spectrum.npz"
+    },
+    {
+      "geometry": "clean_disk",
+      "L": 90,
+      "N_L": 6376,
+      "realizations": 1,
+      "delta_coverage": 0.06151066786263297,
+      "delta_coverage_std": 0.0,
+      "realization_coverage": [
+        0.06151066786263297
+      ],
+      "diagonalization_seconds": 169.8673013390071,
+      "spectrum_reused": false,
+      "spectrum_file": "short_range_clean_disk_L90_spectrum.npz"
+    },
+    {
+      "geometry": "clean_square",
       "L": 100,
       "N_L": 10000,
-      "delta_coverage": 0.13371879680009666,
-      "diagonalization_seconds": 360.5814644759521,
-      "spectrum_reused": true
+      "realizations": 1,
+      "delta_coverage": 0.13371879673151593,
+      "delta_coverage_std": 0.0,
+      "realization_coverage": [
+        0.13371879673151593
+      ],
+      "diagonalization_seconds": 675.5007636910013,
+      "spectrum_reused": false,
+      "spectrum_file": "short_range_clean_square_L100_spectrum.npz"
+    },
+    {
+      "geometry": "disordered_square",
+      "L": 100,
+      "N_L": 10000,
+      "realizations": 10,
+      "delta_coverage": 0.08609489887307205,
+      "delta_coverage_std": 0.002363456615100137,
+      "realization_coverage": [
+        0.08827570150287972,
+        0.08175820524149868,
+        0.08786226537294081,
+        0.08438478813512891,
+        0.08787370596283361,
+        0.08540636274625701,
+        0.08762149213524481,
+        0.0845261870256021,
+        0.08420341399911585,
+        0.08903686660921892
+      ],
+      "diagonalization_seconds": 6259.086488904999,
+      "spectrum_reused": false,
+      "spectrum_file": "short_range_disordered_square_L100_spectrum.npz"
+    },
+    {
+      "geometry": "clean_disk",
+      "L": 100,
+      "N_L": 7860,
+      "realizations": 1,
+      "delta_coverage": 0.05388574582258136,
+      "delta_coverage_std": 0.0,
+      "realization_coverage": [
+        0.05388574582258136
+      ],
+      "diagonalization_seconds": 321.780804531998,
+      "spectrum_reused": false,
+      "spectrum_file": "short_range_clean_disk_L100_spectrum.npz"
     }
   ],
+  "metric_note": "Largest nearest-eigenvalue distance over sampled RootGap inside energies, computed separately per realization. The saved spread is the sample standard deviation.",
   "power_law_fits": {
-    "delta_coverage": {
-      "alpha": 0.474049905296022,
-      "prefactor": 1.1977672320454154,
+    "clean_square": {
+      "alpha": 0.47404991413543973,
+      "prefactor": 1.1977672708586478,
+      "fit_from_L": 30,
+      "points": 9
+    },
+    "disordered_square": {
+      "alpha": 0.5376506387218148,
+      "prefactor": 1.017158642274214,
+      "fit_from_L": 30,
+      "points": 9
+    },
+    "clean_disk": {
+      "alpha": 0.8151607734215018,
+      "prefactor": 2.3393183165046287,
       "fit_from_L": 30,
       "points": 9
     }

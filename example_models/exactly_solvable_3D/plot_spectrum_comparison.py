@@ -1,4 +1,4 @@
-"""Plot RootGap3D classifications alongside the exact finite analytical energies."""
+"""Plot RootGap3D support with disagreements against the exact continuum."""
 from __future__ import annotations
 
 import argparse
@@ -17,7 +17,6 @@ from model import reference_membership  # noqa: E402
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.colors import ListedColormap
 
 
 def main() -> None:
@@ -28,12 +27,11 @@ def main() -> None:
     data = np.load(args.run_directory / "exactly_solvable_3D_rootgap_spectrum.npz")
     real, imag = data["real"], data["imag"]
     status = data["status"].reshape(len(imag), len(real))
-    values = np.where(status == "outside", 0, np.where(status == "inside", 1, 2))
-    inside = values == 1
+    inside = status == "inside"
     # The saved RootGap classification is a 201 x 161 grid. Render its support
     # from an interpolated signed-distance field so the boundary is not drawn
     # as visibly stair-stepped grid cells. This only smooths the display; the
-    # saved classifications and the analytical energies remain unchanged.
+    # saved classifications remain unchanged.
     signed_distance = distance_transform_edt(inside) - distance_transform_edt(~inside)
     display_field = zoom(gaussian_filter(signed_distance.astype(float), 0.8),
                          6, order=3)
@@ -62,18 +60,10 @@ def main() -> None:
 
     fig, ax = plt.subplots(figsize=(5.2, 5.2))
     ax.contourf(display_real, display_imag, display_field,
-                levels=[0, float(np.nanmax(display_field)) + 1e-9],
-                colors=["#6F9FCB"], antialiased=True, zorder=0)
-    unresolved = values == 2
-    if np.any(unresolved):
-        unresolved_grid = np.ma.masked_where(~unresolved, np.ones_like(values, dtype=float))
-        ax.pcolormesh(real, imag, unresolved_grid, shading="nearest", rasterized=True,
-                      cmap=ListedColormap(["#e6ad39"]), vmin=0, vmax=1, zorder=1)
-    # Keep the analytical points vector-based in PDF and render the PNG at
-    # high DPI. Rasterizing this dense cloud at the default artist resolution
-    # made the orange points look blocky even when the blue support was smooth.
-    ax.scatter(exact.real, exact.imag, s=2.2, c="#C65D00", alpha=.9,
-               edgecolors="none", zorder=3)
+                levels=[0, np.inf], colors=["#6F9FCB"], antialiased=True)
+    disagreement = (predicted_inside != reference_inside) & ~unresolved
+    rows, cols = np.where(disagreement.reshape(status.shape))
+    ax.scatter(real[cols], imag[rows], s=12, c="#C97945", linewidths=0, zorder=5)
     ax.set(xlim=(-2.4, 2.4), ylim=(-.9, .9), xlabel=r"$\mathrm{Re}\,E$",
            ylabel=r"$\mathrm{Im}\,E$")
     ax.xaxis.label.set_size(16)
@@ -84,7 +74,7 @@ def main() -> None:
     ax.tick_params(direction="in", top=True, right=True, labelsize=13)
     fig.subplots_adjust(left=.17, right=.97, bottom=.15, top=.89)
     fig.suptitle("3D exactly solvable model", x=.57, y=.97, fontsize=19)
-    output = args.output or args.run_directory / "spectrum_comparison.png"
+    output = args.output or args.run_directory / "spectrum.png"
     output.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(output.with_suffix(".png"), dpi=1200)
     fig.savefig(output.with_suffix(".pdf"))

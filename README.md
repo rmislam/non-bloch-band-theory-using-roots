@@ -13,7 +13,7 @@ when the corresponding calculation is rerun. The output layout is defined in
 - `implementations/gbz/`: root-count GBZ solver.
 - `visualization/`: OBC spectrum and interpolated GBZ plotters.
 - `example_models/`: short-range, long-range, and exactly solvable 3D models.
-- `finite_size_scaling/`: finite-square exact diagonalization and scaling plots.
+- `finite_size_scaling/`: open square and disk exact diagonalization and scaling plots.
 - `speed_benchmark/`: literature Hamiltonians, fixed energy grids, and benchmark.
 - `speed_benchmark/MODEL_HAMILTONIANS.md`: literature Hamiltonians and citations.
 
@@ -214,7 +214,7 @@ results/
     exactly_solvable_3D_rootgap_summary.json
     analytical_bulk_N26.npz
     comparison_summary.json
-    spectrum_comparison.png and spectrum_comparison.pdf
+    spectrum.png and spectrum.pdf
   gbz/
     <model>_<method>_mu_<x|y>.png and .pdf
     <model>/root_count/
@@ -224,7 +224,9 @@ results/
     disagreements.json
     2d/<backend>/ and 3d/<backend>/ for standalone dimension runs
   finite_size_scaling/<short_range|long_range>/
-    eigenvalue files, CSV/JSON metrics, and finite_size_scaling.png
+    <model>_<geometry>_L<L>_spectrum.npz
+    finite_size_scaling.csv and finite_size_scaling.json
+    finite_size_scaling_<square|disk|combined>.{png,pdf}
 ```
 
 `results/` is ignored by Git because these files are generated. Full runs replace
@@ -252,7 +254,8 @@ spectrum plots:
 .venv/bin/python visualization/render_obc_spectrum.py --model long_range --method rootgap
 ```
 
-The plotter also accepts `--method ronkin` and `--backend cpu`. Model
+The canonical 2D RootGap plots mark disagreements against Ronkin on the same
+energy grid. Generate both data files before plotting. The plotter also accepts `--method ronkin` and `--backend cpu`. Model
 coefficients are defined in `example_models/<model>/model.py`.
 
 For the exactly solvable 3D model, the default commands write to the same
@@ -264,8 +267,11 @@ canonical directory:
 .venv/bin/python example_models/exactly_solvable_3D/plot_spectrum_comparison.py
 ```
 
-The full OBC scan uses a 201×161 energy grid and the frozen 64×64 RootGap
-settings. Use `--pilot --output /tmp/3d-pilot` for a separate pilot run.
+The full OBC scan uses a 201×161 energy grid, 127 log-radius points per axis,
+and 96 phase points per transverse axis. The shared solver and speed benchmark
+retain their 64-radius, 64-phase defaults. The 3D plot marks disagreements
+against the exact continuum on the RootGap energy grid. Use
+`--pilot --output /tmp/3d-pilot` for a separate pilot run.
 
 Run the full ten-model speed benchmark with:
 
@@ -284,30 +290,30 @@ Run finite-size scaling after the canonical 2D GPU RootGap spectra exist:
 .venv/bin/python finite_size_scaling/finite_size_scaling.py long_range
 ```
 
-The default sizes are `10 20 30 40 50 60 70 80 90 100`; the largest matrix is
-10,000×10,000. The script builds the open-square Hamiltonian using the
-coefficients in `example_models/<model>/model.py`, omitting hops that leave the
-`L × L` sample, and computes all `L²` eigenvalues by dense complex
-diagonalization. Dense diagonalization cost grows cubically in the matrix
-dimension, so increase the largest `L` only when CPU time and memory allow.
+The default sizes are `10 15 20 25 30 35 40 50 60 70 80 90 100`.
+For each model and size the script diagonalizes an open clean square, a square
+with ten independent boundary-disorder realizations, and an open clean disk.
+The square has side length `L`. The disk retains square-lattice sites within
+radius `L/2` of the center of the same square. Both retain every model hopping
+whose endpoints are inside the sample. Real on-site shifts are applied to the
+outermost square perimeter, with default uniform bounds `[-0.5, 0.5]` and
+base seed `0`. Use `--disorder-half-width` and `--disorder-seed` to vary them.
 
-The reference is the sampled inside-energy cloud from the matching canonical
-GPU RootGap spectrum. The script reports `delta_coverage`, the largest
-distance from any sampled reference point to its nearest finite-size
-eigenvalue. This is a directed coverage error, not the symmetric Hausdorff
-distance. It is computed against the sampled RootGap cloud, not as a certified
-supremum over a continuous spectrum. Energy-grid spacing, RootGap resolution,
-and the classification threshold affect the estimate; unresolved RootGap
-energies are excluded by the inside mask.
+The script computes the largest distance from any inside point of the sampled
+GPU RootGap spectrum to its nearest finite-size eigenvalue. It computes coverage
+for each disorder realization before averaging. The plots show mean coverage against `1/L`, with separate power-law fits for each
+geometry over `L >= --fit-from` (default 30). The largest square matrix is
+10,000 × 10,000 and the dense diagonalizations can take substantial CPU time.
 
-Each run writes one eigenvalue NPZ per `L`, plus
-`finite_size_scaling.csv`, `finite_size_scaling.json`, and PNG/PDF plots under
-`results/finite_size_scaling/<model>/`. The figure plots `delta_coverage`
-against `1/L` on log-log axes using red points, with a least-squares power-law
-fit over `L >= --fit-from` (default `L=30`). It reports the signed exponent in
-`Delta_coverage ~ L^(-alpha)`; a negative exponent means the error grows over
-the fitted range. Check fit stability against the fit range and reference-grid
-resolution before interpreting an exponent quantitatively.
+Reruns overwrite `finite_size_scaling.{csv,json}`,
+and `finite_size_scaling_<square|disk|combined>.{png,pdf}` in `results/finite_size_scaling/<model>/`.
+The combined plot shows the disordered square and clean disk together. The
+clean-square control is saved in the data. Raw spectra and the applied potentials
+are saved as `<model>_<geometry>_L<L>_spectrum.npz` in the same directory.
+The JSON records per-realization coverage and actual site counts. Use
+`--reuse-existing` to resume from matching spectra or `--plot-only` to rebuild
+plots from the summary. For concurrent disorder solves, use `--jobs` and set
+`OPENBLAS_NUM_THREADS=1` to avoid oversubscribing CPU cores. Use `--output-dir` to keep sensitivity runs separately.
 
 ## Run GBZ stages individually
 
