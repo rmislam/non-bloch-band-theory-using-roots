@@ -63,7 +63,7 @@ def main() -> None:
                 levels=[0, np.inf], colors=["#6F9FCB"], antialiased=True)
     disagreement = (predicted_inside != reference_inside) & ~unresolved
     rows, cols = np.where(disagreement.reshape(status.shape))
-    ax.scatter(real[cols], imag[rows], s=12, c="#C97945", linewidths=0, zorder=5)
+    ax.scatter(real[cols], imag[rows], s=12, c="#ED62A3", linewidths=0, zorder=5)
     ax.set(xlim=(-2.4, 2.4), ylim=(-.9, .9), xlabel=r"$\mathrm{Re}\,E$",
            ylabel=r"$\mathrm{Im}\,E$")
     ax.xaxis.label.set_size(16)

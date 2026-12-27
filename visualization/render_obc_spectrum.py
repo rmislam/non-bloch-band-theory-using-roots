@@ -75,7 +75,7 @@ fig, ax = plt.subplots(figsize=(5.2, 5.2))
 ax.contourf(x, y, field, levels=[0, np.inf], colors=["#6F9FCB"], antialiased=True)
 if disagreement is not None:
     rows, cols = np.where(disagreement)
-    ax.scatter(real[cols], imag[rows], s=12, c="#C97945", linewidths=0, zorder=5)
+    ax.scatter(real[cols], imag[rows], s=12, c="#E89550", linewidths=0, zorder=5)
     print(f"{output_stem}: {len(rows)} disagreements")
 ax.set_xlim(-3, 7)
 ax.set_ylim(-.5, .5)
